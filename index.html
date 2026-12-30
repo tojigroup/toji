@@ -139,6 +139,7 @@ nav button{flex:1 1 auto;white-space:nowrap;font-size:12.5px}.tabs{width:100%;fl
 @media(min-width:560px){.luoi label.o{justify-content:flex-start}}
 @media(min-width:821px){.dongs .dt{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.dongs .ct{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.dongs .nut.xoa{margin-top:25px;justify-self:start}}
 @media(min-width:1250px){.dongs .ct{grid-template-columns:1.5fr minmax(185px,1fr) 1.7fr auto}}
+.chia .bang table{font-size:14px}.chia .bang th,.chia .bang td{padding-left:7px;padding-right:7px}
 </style>
 </head>
 <body>
@@ -1121,7 +1122,7 @@ function taoPdf(L, o) {
 const KHO_THAU = 'loi-nhuan-du-an:thau';
 const TAB_THAU = [['bl', 'Bán lẻ'], ['nc', 'Thầu nâng cao'], ['dg', 'Thầu đơn giản']];
 const thauTrong = () => ({
-  tab: 'nc', keo: 38,
+  tab: 'nc', keo: 38, thue: 20,
   bl: { net: 0, gia: 0, giam: [2, 3, 5], tang: [5, 10, 15], mucTieu: 25, thuGiam: 30, muon: 70 },
   nc: { net: 0, gia: 0, dt: 0, lai: 10, ngay: 90, vay: 70, phi: [['Phí vận chuyển', 1], ['Phí nghiệm thu, thanh toán', 1], ['Phí quản lý', 3], ['Chi phí khác', 5]].map(([ten, gt]) => ({ ten, kieu: '%', gt })), them: [], thuGiam: 10, muon: 10, mucGiam: 15, tang: [5, 10, 15], bien: 20, buoc: 2 },
   dg: { net: 0, gia: 0, giam: 10, phi: 5, them: [] },
@@ -1130,7 +1131,7 @@ const thauTrong = () => ({
 function chuanThau(o) {
   const g = thauTrong(); if (!o || typeof o !== 'object') return g;
   const so = (v, m) => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : m, kieu = (k) => k === 'd' ? 'd' : '%';
-  if (TAB_THAU.some((t) => t[0] === o.tab)) g.tab = o.tab; g.keo = Math.min(65, Math.max(25, so(o.keo, g.keo)));
+  if (TAB_THAU.some((t) => t[0] === o.tab)) g.tab = o.tab; g.thue = Math.min(100, so(o.thue, g.thue)); g.keo = Math.min(65, Math.max(25, so(o.keo, g.keo)));
   for (const n of ['bl', 'nc', 'dg']) { const a = o[n] || {}; for (const k in g[n]) {
     if (typeof g[n][k] === 'number') g[n][k] = so(a[k], g[n][k]);
     else if (k === 'giam' || k === 'tang') { if (Array.isArray(a[k])) g[n][k] = a[k].filter((v) => so(v, 0) > 0); }
@@ -1140,6 +1141,8 @@ function chuanThau(o) {
   return g;
 }
 const tienPhi = (p, gia) => p.kieu === '%' ? gia * p.gt / 100 : p.gt;
+/* thuế TNDN tính trên lợi nhuận, lỗ thì thuế bằng 0 */
+const thueTndn = (ln, t) => Math.max(0, ln) * t / 100;
 const chia = (a, b) => b > 0 ? a / b : 0;
 const xep = (a) => [...a].sort((x, y) => x - y);
 /* quy đổi giảm giá và điểm % lợi nhuận trên giá net */
@@ -1168,6 +1171,7 @@ let th = thauTrong();
 const docThau = () => { try { th = chuanThau(JSON.parse(localStorage.getItem(KHO_THAU))); } catch (e) { /* giữ bản trống */ } };
 const luuThau = () => { try { localStorage.setItem(KHO_THAU, JSON.stringify(th)); } catch (e) { khoOk = false; } };
 const dong = (v) => soVN(v), pt2 = (v) => soNhap(Math.round((v || 0) * 100) / 100) + '%', gon = (v) => tien(v / 1e6);
+const sauThue = (v) => v - thueTndn(v, th.thue);
 const layO = (d) => { const p = d.split('.'), k = p.pop(); return [p.reduce((o, x) => o[x], th), k]; };
 const vTien = (v) => v ? soVN(v) : '';
 /* t: tiền đồng, p: phần trăm, n: số nguyên */
@@ -1177,18 +1181,18 @@ const oPhi = (d, p) => `<div class="phi">${oTh(d + '.gt', h(p.ten), p.kieu === '
 const mucHtml = (d, t) => { const [o, k] = layO(d); return `<div class="hang giua mucs"><div class="the-chip" style="margin:0">${xep(o[k]).map((v) => `<span class="chip">${t}${soNhap(v)}%<button type="button" data-a="thbomuc" data-v="${d}" data-k="${v}" aria-label="Bỏ mức ${soNhap(v)}%">×</button></span>`).join('') || '<span class="mu">Chưa có mức nào</span>'}</div><form data-f="thmuc" data-v="${d}"><input aria-label="Thêm mức phần trăm" inputmode="decimal" placeholder="%"><button class="nut">Thêm mức</button></form></div>`; };
 const themPhi = (n) => `<div><h3>Chi phí tùy chọn</h3>${th[n].them.map((p, i) => `<div class="phi">${oTh(n + '.them.' + i + '.gt', h(p.ten), p.kieu === '%' ? 'p' : 't')}${dvi(n + '.them.' + i, p.kieu)}<button type="button" class="nut xoa" data-a="thbophi" data-v="${n}" data-k="${i}" aria-label="Xóa ${h(p.ten)}">Xóa</button></div>`).join('')}<form data-f="thphi" data-v="${n}" class="themphi"><input aria-label="Tên chi phí mới" placeholder="Tên chi phí, ví dụ Bảo lãnh" maxlength="80"><button class="nut">Thêm chi phí</button></form></div>`;
 const khung = (t, g, b) => `<section class="the"><h2>${t}</h2><p class="mu">${g}</p>${b}</section>`;
-const quyHtml = (n, gia) => khung('Quy đổi giảm giá và lợi nhuận', '<span id="o-he"></span>', `<div class="luoi hai"><div>${oTh(n + '.thuGiam', 'Nếu giảm ' + gia, 'p')}<div class="ra" id="o-giam"></div></div><div>${oTh(n + '.muon', 'Muốn LN / giá net còn', 'p')}<div class="ra" id="o-muon"></div></div></div>`);
+const quyHtml = (n, gia) => khung('Quy đổi giảm giá và lợi nhuận', '<span id="o-he"></span>', `<div class="luoi hai"><div>${oTh(n + '.thuGiam', 'Nếu giảm ' + gia, 'p')}<div class="ra" id="o-giam"></div></div><div>${oTh(n + '.muon', 'Muốn LN trước thuế / giá net còn', 'p')}<div class="ra" id="o-muon"></div></div></div>`);
 function vThau() {
   const t = th.tab, nut = '<div class="hang" style="gap:10px"><button type="button" class="nut nho" data-a="thvidu">Điền số ví dụ</button><button type="button" class="nut nho" data-a="thxoa">Xóa trắng</button></div>';
-  const trai = t === 'bl' ? `<section class="the cot"><h2>Giá bán lẻ</h2>${oTh('bl.net', 'Giá đầu vào (giá net)', 't')}${oTh('bl.gia', 'Giá bán', 't')}${nut}</section>
-    <section class="the cot"><h2>Mức lợi nhuận mong muốn</h2>${oTh('bl.mucTieu', 'Mục tiêu trên giá net', 'p')}<div class="ra" id="o-muctieu"></div></section>`
-    : t === 'nc' ? `<section class="the cot"><h2>Giá gói thầu</h2>${oTh('nc.net', 'Giá net (giá gốc)', 't')}${oTh('nc.gia', 'Giá dự thầu dự kiến', 't')}${oTh('nc.dt', 'Giá dự toán gói thầu', 't')}${nut}</section>
+  const trai = t === 'bl' ? `<section class="the cot"><h2>Giá bán lẻ</h2>${oTh('bl.net', 'Giá đầu vào (giá net)', 't')}${oTh('bl.gia', 'Giá bán', 't')}${oTh('thue', 'Thuế TNDN', 'p')}${nut}</section>
+    <section class="the cot"><h2>Mức lợi nhuận mong muốn</h2>${oTh('bl.mucTieu', 'Mục tiêu trên giá net, trước thuế', 'p')}<div class="ra" id="o-muctieu"></div></section>`
+    : t === 'nc' ? `<section class="the cot"><h2>Giá gói thầu</h2>${oTh('nc.net', 'Giá net (giá gốc)', 't')}${oTh('nc.gia', 'Giá dự thầu dự kiến', 't')}${oTh('nc.dt', 'Giá dự toán gói thầu', 't')}${oTh('thue', 'Thuế TNDN', 'p')}${nut}</section>
     <section class="the cot"><h2>Chi phí thực hiện</h2><div class="luoi" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))">${oTh('nc.lai', 'Lãi vay', 'p', '%/năm')}${oTh('nc.ngay', 'Thi công', 'n', 'ngày')}${oTh('nc.vay', 'Vốn vay', 'p')}</div>
     <div class="hang" style="gap:8px">${[60, 90, 120].map((n) => `<button type="button" class="nut nho" data-a="thngay" data-v="${n}" aria-pressed="${th.nc.ngay === n}">${n} ngày</button>`).join('')}</div><p class="mu" id="o-nh"></p>${th.nc.phi.map((p, i) => oPhi('nc.phi.' + i, p)).join('')}${themPhi('nc')}</section>`
-      : `<section class="the cot"><h2>Giá gói thầu</h2>${oTh('dg.net', 'Giá net', 't')}${oTh('dg.gia', 'Giá bán (giá dự thầu)', 't')}${oTh('dg.giam', 'Giảm giá', 'p')}${oTh('dg.phi', 'Chi phí khác', 'p')}${nut}</section><section class="the cot">${themPhi('dg')}</section>`;
+      : `<section class="the cot"><h2>Giá gói thầu</h2>${oTh('dg.net', 'Giá net', 't')}${oTh('dg.gia', 'Giá bán (giá dự thầu)', 't')}${oTh('dg.giam', 'Giảm giá', 'p')}${oTh('dg.phi', 'Chi phí khác', 'p')}${oTh('thue', 'Thuế TNDN', 'p')}${nut}</section><section class="the cot">${themPhi('dg')}</section>`;
   const chon = (k, ds, f) => `<select data-ths="${k}">${ds.map((v) => `<option value="${v}"${th.nc[k] === v ? ' selected' : ''}>${f(v)}</option>`).join('')}</select>`;
   const tang = (n, gia) => khung('Nếu giá net tăng thêm', 'Giữ nguyên ' + gia + ', chỉ chi phí đầu vào tăng. Đơn vị: đồng', mucHtml(n + '.tang', '+') + '<div id="o-tang"></div>');
-  const phai = '<div id="o-kpi"></div>' + (t === 'bl' ? khung('Nếu giảm giá bán', 'Lợi nhuận tính trên giá net. Đơn vị: đồng', mucHtml('bl.giam', '-') + '<div id="o-bgiam"></div>') + quyHtml('bl', 'giá bán') + tang('bl', 'giá bán')
+  const phai = '<div id="o-kpi"></div>' + (t === 'bl' ? khung('Nếu giảm giá bán', 'Đơn vị: đồng', mucHtml('bl.giam', '-') + '<div id="o-bgiam"></div>') + quyHtml('bl', 'giá bán') + tang('bl', 'giá bán')
     : t === 'nc' ? khung('Chi phí thực hiện gồm những gì', 'Tính trên giá dự thầu. Đơn vị: đồng', '<div id="o-cp"></div>') + khung('Tính ngược từ giá dự toán', 'Muốn giảm bao nhiêu % so với dự toán thì đặt giá nào', `<div class="luoi hai"><div>${oTh('nc.mucGiam', 'Giảm so với dự toán', 'p')}</div><div class="ra" id="o-dat"></div></div>`)
       + quyHtml('nc', 'giá dự thầu') + tang('nc', 'giá dự thầu') + khung('Bảng biên độ giá', 'Dòng 0% là giá dự thầu đang nhập. Đơn vị: đồng', `<div class="hang" style="margin-bottom:12px"><label class="d">Biên độ${chon('bien', [10, 20, 30], (v) => '±' + v + '%')}</label><label class="d">Bước${chon('buoc', [1, 2, 5], (v) => v + '%')}</label></div><div id="o-bien"></div>`)
       : khung('Từ giá bán đến lợi nhuận cuối', 'Đơn vị: đồng', '<div id="o-ct"></div>'));
@@ -1201,16 +1205,18 @@ function veThau() {
   if (!co) { document.querySelectorAll('[id^="o-"]').forEach((e) => { e.innerHTML = ''; }); O('kpi', `<section class="the rong0" style="padding:32px 24px"><h2>Chưa có kết quả</h2><p>Nhập giá net và ${t === 'bl' ? 'giá bán' : 'giá dự thầu'} để tính, hoặc bấm "Điền số ví dụ" để xem thử.</p></section>`); }
   if (t !== 'dg' && co) {
     const q = quyDoi(s), g = t === 'bl' ? 'giá bán' : 'giá dự thầu', c = t === 'nc' ? ', chưa trừ chi phí thực hiện' : '';
-    O('he', `Giá bằng <b>${soVN(q.he, 2)} lần</b> giá net, nên giảm 1% ${g} là mất <b>${soVN(q.he, 2)} điểm %</b> lợi nhuận trên giá net${c}`);
-    O('giam', `Mất <b class="do">${soVN(q.mat, 2)} điểm %</b>, lợi nhuận trên giá net còn <b class="${mau(q.con)}">${pt2(q.con)}</b> (đang là ${pt2(q.pt)})`);
+    O('he', `Giá bằng <b>${soVN(q.he, 2)} lần</b> giá net, nên giảm 1% ${g} là mất <b>${soVN(q.he, 2)} điểm %</b> lợi nhuận trước thuế trên giá net${c}`);
+    O('giam', `Mất <b class="do">${soVN(q.mat, 2)} điểm %</b>, lợi nhuận trước thuế trên giá net còn <b class="${mau(q.con)}">${pt2(q.con)}</b> (đang là ${pt2(q.pt)})`);
     O('muon', q.duoc >= 0 ? `Được giảm tối đa <b class="tot">${pt2(q.duoc)}</b> trên ${g}` : `Đang thấp hơn mức này, cần tăng ${g} thêm <b class="do">${pt2(-q.duoc)}</b>`);
   }
-  const bTang = (A) => A.length ? bangHtml([['Giá net tăng', 'l'], ['Giá net mới'], ['Lãi còn lại'], ['LN / giá net']], A.map((r) => `<tr>${td('+' + soNhap(r.m) + '%', 'l b')}${td(dong(r.net))}${td(dong(r.lai), am(r.lai))}${td(pt2(r.pt), 'b ' + mau(r.pt))}</tr>`), '', 460) : '';
+  const thuK = (l) => kpi('Thuế TNDN ' + pt2(th.thue), gon(thueTndn(l, th.thue)), l > 0 ? dong(thueTndn(l, th.thue)) + ' đ' : 'Không có lãi nên không tính thuế'), sauK = (l, net) => K('Lợi nhuận sau thuế', sauThue(l), pt2(chia(sauThue(l), net) * 100) + ' trên giá net', 'to');
+  const LNC = [['LN trước thuế'], ['LN sau thuế'], ['LN trước thuế / giá net']], oLn = (l, p) => td(dong(l), am(l)) + td(dong(sauThue(l)), 'b ' + mau(l)) + td(pt2(p), mau(p));
+  const bTang = (A) => A.length ? bangHtml([['Giá net tăng', 'l'], ['Giá net mới'], ...LNC], A.map((r) => `<tr>${td('+' + soNhap(r.m) + '%', 'l b')}${td(dong(r.net))}${oLn(r.lai, r.pt)}</tr>`), '', 580) : '';
   if (t === 'bl' && co) {
     const r = tinhBanLe(s);
-    O('kpi', `<div class="kpis">${kpi('Lợi nhuận trên giá net', pt2(r.pt), 'Lãi chia cho giá net', 'to')}${K('Lãi', r.lai, '', r.lai < 0 ? 'xau' : '')}${kpi('Hệ số giá bán / net', soVN(r.he, 2) + ' lần', 'Giá bán chia cho giá net')}</div>`);
-    O('muctieu', Math.abs(r.lech) < 0.5 ? 'Giá bán hiện tại đúng bằng mục tiêu' : `Cần ${r.lech > 0 ? 'tăng' : 'giảm'} giá bán <b class="${r.lech > 0 ? 'tot' : 'do'}">${dong(Math.abs(r.lech))} đ</b> (${dau(r.lechPt)})<br>Giá bán mới: <b>${dong(r.can)} đ</b>`);
-    O('bgiam', r.giam.length ? bangHtml([['Giảm giá', 'l'], ['Giá bán mới'], ['Lãi còn lại'], ['LN / giá net']], r.giam.map((x) => `<tr>${td('-' + soNhap(x.m) + '%', 'l b')}${td(dong(x.gia))}${td(dong(x.lai), am(x.lai))}${td(pt2(x.pt), 'b ' + mau(x.pt))}</tr>`), '', 460) : '');
+    O('kpi', `<div class="kpis bon">${sauK(r.lai, s.net)}${K('Lợi nhuận trước thuế', r.lai, pt2(r.pt) + ' trên giá net', r.lai < 0 ? 'xau' : '')}${thuK(r.lai)}${kpi('Hệ số giá bán / net', soVN(r.he, 2) + ' lần', 'Giá bán chia cho giá net')}</div>`);
+    O('muctieu', Math.abs(r.lech) < 0.5 ? 'Giá bán hiện tại đúng bằng mục tiêu' : `Cần ${r.lech > 0 ? 'tăng' : 'giảm'} giá bán <b class="${r.lech > 0 ? 'tot' : 'do'}">${dong(Math.abs(r.lech))} đ</b> (${dau(r.lechPt)})<br>Giá bán mới: <b>${dong(r.can)} đ</b><br>Lợi nhuận sau thuế khi đó: <b>${dong(sauThue(r.can - s.net))} đ</b>`);
+    O('bgiam', r.giam.length ? bangHtml([['Giảm giá', 'l'], ['Giá bán mới'], ...LNC], r.giam.map((x) => `<tr>${td('-' + soNhap(x.m) + '%', 'l b')}${td(dong(x.gia))}${oLn(x.lai, x.pt)}</tr>`), '', 580) : '');
     O('tang', bTang(r.tang));
   }
   if (t === 'nc') {
@@ -1218,22 +1224,22 @@ function veThau() {
     document.querySelectorAll('[data-a=thngay]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === s.ngay));
     O('nh', `Phí ngân hàng = ${pt2(s.lai)}/năm × ${soVN(s.ngay)} ngày / 365 × ${pt2(s.vay)} vốn vay = <b>${pt2(r.nh)}</b> giá dự thầu${co ? ' (' + dong(r.muc[0].tien) + ' đ)' : ''}`);
     if (co) {
-      O('kpi', `<div class="kpis bon">${K('Lợi nhuận cuối cùng', r.ln, pt2(r.lnPt) + ' trên giá net', 'to')}${K('Tổng chi phí thực hiện', r.tong, pt2(r.tongPt) + ' giá dự thầu')}${K('Lãi so với giá net', r.lai, dau(r.pt) + ', chưa trừ chi phí', r.lai < 0 ? 'xau' : '')}${s.dt ? K(r.giamDt < 0 ? 'Vượt giá dự toán' : 'Giảm so với dự toán', Math.abs(r.giamDt), pt2(Math.abs(r.giamDtPt)), r.giamDt < 0 ? 'xau' : '') : kpi('Giảm so với dự toán', '-', 'Chưa nhập giá dự toán')}</div>`);
+      O('kpi', `<div class="kpis bon">${sauK(r.ln, s.net)}${K('Lợi nhuận trước thuế', r.ln, pt2(r.lnPt) + ' trên giá net', r.ln < 0 ? 'xau' : '')}${thuK(r.ln)}${K('Tổng chi phí thực hiện', r.tong, pt2(r.tongPt) + ' giá dự thầu')}${K('Lãi so với giá net', r.lai, dau(r.pt) + ', chưa trừ chi phí', r.lai < 0 ? 'xau' : '')}${s.dt ? K(r.giamDt < 0 ? 'Vượt giá dự toán' : 'Giảm so với dự toán', Math.abs(r.giamDt), pt2(Math.abs(r.giamDtPt)), r.giamDt < 0 ? 'xau' : '') : kpi('Giảm so với dự toán', '-', 'Chưa nhập giá dự toán')}</div>`);
       O('cp', bangHtml([['Khoản mục', 'l'], ['% giá dự thầu'], ['Số tiền']], r.muc.map((p) => `<tr>${td(h(p.ten), 'l b w')}${td(pt2(p.kieu === '%' ? p.gt : chia(p.tien, s.gia) * 100))}${td(dong(p.tien))}</tr>`), `<th scope="row" class="l">Tổng cộng</th>${td(pt2(r.tongPt))}${td(dong(r.tong))}`, 380));
-      O('dat', s.dt ? `Giá thầu cần đặt: <b>${dong(r.dat)} đ</b><br>So với giá net: <b class="${mau(r.datPt)}">${dau(r.datPt)}</b><br>Lợi nhuận cuối, đã trừ chi phí: <b class="${mau(r.datLn)}">${dong(r.datLn)} đ</b>` : 'Nhập giá dự toán gói thầu để tính.');
+      O('dat', s.dt ? `Giá thầu cần đặt: <b>${dong(r.dat)} đ</b><br>So với giá net: <b class="${mau(r.datPt)}">${dau(r.datPt)}</b><br>Lợi nhuận trước thuế, đã trừ chi phí: <b class="${mau(r.datLn)}">${dong(r.datLn)} đ</b><br>Lợi nhuận sau thuế: <b class="${mau(r.datLn)}">${dong(sauThue(r.datLn))} đ</b>` : 'Nhập giá dự toán gói thầu để tính.');
       O('tang', bTang(r.tang));
-      O('bien', bangHtml([['Biến động', 'l'], ['Giá dự thầu'], ...(s.dt ? [['Giảm so với dự toán']] : []), ['Chi phí thực hiện'], ['Lợi nhuận thực'], ['LN / giá net']], r.hang.map((x) => `<tr${Math.abs(x.m) < 1e-9 ? ' class="moc"' : ''}>${td((x.m > 0 ? '+' : '') + soNhap(x.m) + '%', 'l b')}${td(dong(x.gia))}${s.dt ? td(pt2(x.soDt), am(x.soDt)) : ''}${td(dong(x.cp))}${td(dong(x.ln), 'b ' + am(x.ln))}${td(pt2(x.pt), 'b ' + mau(x.pt))}</tr>`), '', 640));
+      O('bien', bangHtml([['Biến động', 'l'], ['Giá dự thầu'], ...(s.dt ? [['Giảm so với dự toán']] : []), ['Chi phí thực hiện'], ...LNC], r.hang.map((x) => `<tr${Math.abs(x.m) < 1e-9 ? ' class="moc"' : ''}>${td((x.m > 0 ? '+' : '') + soNhap(x.m) + '%', 'l b')}${td(dong(x.gia))}${s.dt ? td(pt2(x.soDt), am(x.soDt)) : ''}${td(dong(x.cp))}${oLn(x.ln, x.pt)}</tr>`), '', 760));
     }
   }
   if (t === 'dg' && co) {
     const r = tinhDonGian(s), d = (a, v, c = '') => `<div class="dl"><span>${a}</span><b class="${c}">${v}</b></div>`;
-    O('kpi', `<div class="kpis">${K('Lợi nhuận cuối cùng', r.ln, pt2(r.pt) + ' trên giá net', 'to')}${K('Giá bán sau giảm giá', r.sau, 'Đã giảm ' + dong(r.giam) + ' đ')}${K('Tổng chi phí', r.phi + r.them)}</div>`);
-    O('ct', d('Giá bán ban đầu', dong(s.gia)) + d('Trừ: giảm giá ' + pt2(s.giam), dong(-r.giam)) + d('Giá bán sau giảm giá', dong(r.sau)) + d('Trừ: giá net', dong(-s.net)) + d('Lãi trước chi phí', dong(r.lai), am(r.lai)) + d('Trừ: chi phí khác ' + pt2(s.phi), dong(-r.phi)) + r.muc.map((p) => d('Trừ: ' + h(p.ten) + (p.kieu === '%' ? ' ' + pt2(p.gt) : ''), dong(-p.tien))).join('') + d('<b>Lợi nhuận cuối cùng</b>', dong(r.ln), mau(r.ln)) + d('Trên giá net', pt2(r.pt), mau(r.pt)));
+    O('kpi', `<div class="kpis">${sauK(r.ln, s.net)}${K('Lợi nhuận trước thuế', r.ln, pt2(r.pt) + ' trên giá net', r.ln < 0 ? 'xau' : '')}${thuK(r.ln)}${K('Giá bán sau giảm giá', r.sau, 'Đã giảm ' + dong(r.giam) + ' đ')}${K('Lãi trước chi phí', r.lai, '', r.lai < 0 ? 'xau' : '')}${K('Tổng chi phí', r.phi + r.them)}</div>`);
+    O('ct', d('Giá bán ban đầu', dong(s.gia)) + d('Trừ: giảm giá ' + pt2(s.giam), dong(-r.giam)) + d('Giá bán sau giảm giá', dong(r.sau)) + d('Trừ: giá net', dong(-s.net)) + d('Lãi trước chi phí', dong(r.lai), am(r.lai)) + d('Trừ: chi phí khác ' + pt2(s.phi), dong(-r.phi)) + r.muc.map((p) => d('Trừ: ' + h(p.ten) + (p.kieu === '%' ? ' ' + pt2(p.gt) : ''), dong(-p.tien))).join('') + d('<b>Lợi nhuận trước thuế</b>', dong(r.ln), mau(r.ln)) + d('Trừ: thuế TNDN ' + pt2(th.thue), dong(-thueTndn(r.ln, th.thue))) + d('<b>Lợi nhuận sau thuế</b>', dong(sauThue(r.ln)), mau(r.ln)) + d('Sau thuế trên giá net', pt2(chia(sauThue(r.ln), s.net) * 100), mau(r.ln)));
   }
 }
 function nhapThau(i) {
   const [o, k] = layO(i.dataset.th), kt = i.dataset.kt;
-  if (kt === 'p') { const v = docSo(i.value, true), sai = Number.isNaN(v) || v < 0; i.toggleAttribute('aria-invalid', false); if (sai) i.setAttribute('aria-invalid', 'true'); o[k] = sai ? 0 : v || 0; } else {
+  if (kt === 'p') { const v = docSo(i.value, true), sai = Number.isNaN(v) || v < 0; i.toggleAttribute('aria-invalid', false); if (sai) i.setAttribute('aria-invalid', 'true'); o[k] = sai ? 0 : k === 'thue' ? Math.min(100, v || 0) : v || 0; } else {
     if (kt === 't') { goTien(i); o[k] = Math.min(1e15, Math.max(0, Math.round(docSo(i.value) || 0))); } else { i.value = i.value.replace(/\D/g, '').slice(0, 5); o[k] = Math.min(20000, +i.value); }
   }
   luuThau(); veThau();
@@ -1243,21 +1249,22 @@ async function xuatThau() {
   if (!T.length) return bao('Chưa có số liệu tính thầu để xuất.');
   const D = '#,##0', P = '0.00"%"';
   for (const [k, ten] of T) {
-    const s = th[k], ws = wb.addWorksheet(ten); ws.columns = [{ width: 42 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 16 }];
+    const s = th[k], ws = wb.addWorksheet(ten); ws.columns = [{ width: 42 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 22 }];
     const de = (t) => { if (ws.rowCount) ws.addRow([]); ws.addRow([t]).font = { bold: true, size: 13, color: { argb: X_XANH } }; };
     const hang = (a, f) => { const r = ws.addRow(a); f.forEach((x, i) => { if (x) r.getCell(i + 2).numFmt = x; }); return r; };
     const dau = (a) => { ws.addRow(a).eachCell((c) => { c.font = { bold: true }; c.alignment = { wrapText: true }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: X_NHAT } }; }); };
     de(ten + ' (đơn vị: đồng)'); hang(['Giá net', s.net], [D]); hang([k === 'bl' ? 'Giá bán' : 'Giá dự thầu', s.gia], [D]);
-    const tangB = (A) => { de('Nếu giá net tăng thêm'); dau(['Mức tăng (%)', 'Giá net mới', 'Lãi còn lại', 'LN / giá net (%)']); A.forEach((x) => hang([x.m, x.net, x.lai, x.pt], [D, D, P])); };
-    const quy = (q) => { de('Quy đổi giảm giá và lợi nhuận'); hang(['Hệ số giá / giá net', q.he], ['0.00']); hang(['Nếu giảm giá', s.thuGiam], [P]); hang(['LN / giá net còn', q.con], [P]); hang(['Muốn LN / giá net còn', s.muon], [P]); hang(['Được giảm tối đa (âm là phải tăng)', q.duoc], [P]); };
-    if (k === 'bl') { const r = tinhBanLe(s); hang(['Lãi', r.lai], [D]); hang(['LN / giá net', r.pt], [P]); de('Nếu giảm giá bán'); dau(['Mức giảm (%)', 'Giá bán mới', 'Lãi còn lại', 'LN / giá net (%)']); r.giam.forEach((x) => hang([x.m, x.gia, x.lai, x.pt], [D, D, P])); tangB(r.tang); quy(r); de('Mức lợi nhuận mong muốn'); hang(['Mục tiêu trên giá net', s.mucTieu], [P]); hang(['Giá bán cần đặt', r.can], [D]); hang(['Chênh so với giá bán hiện tại', r.lech, r.lechPt], [D, P]); }
+    const thue = (l) => { hang(['Lợi nhuận trước thuế', l, chia(l, s.net) * 100], [D, P]).font = { bold: true }; hang(['Thuế TNDN', thueTndn(l, th.thue), th.thue], [D, P]); hang(['Lợi nhuận sau thuế', sauThue(l), chia(sauThue(l), s.net) * 100], [D, P]).font = { bold: true, color: { argb: X_XANH } }; };
+    const tangB = (A) => { de('Nếu giá net tăng thêm'); dau(['Mức tăng (%)', 'Giá net mới', 'LN trước thuế', 'LN trước thuế / giá net (%)', 'LN sau thuế']); A.forEach((x) => hang([x.m, x.net, x.lai, x.pt, sauThue(x.lai)], [D, D, P, D])); };
+    const quy = (q) => { de('Quy đổi giảm giá và lợi nhuận'); hang(['Hệ số giá / giá net', q.he], ['0.00']); hang(['Nếu giảm giá', s.thuGiam], [P]); hang(['LN trước thuế / giá net còn', q.con], [P]); hang(['Muốn LN trước thuế / giá net còn', s.muon], [P]); hang(['Được giảm tối đa (âm là phải tăng)', q.duoc], [P]); };
+    if (k === 'bl') { const r = tinhBanLe(s); thue(r.lai); de('Nếu giảm giá bán'); dau(['Mức giảm (%)', 'Giá bán mới', 'LN trước thuế', 'LN trước thuế / giá net (%)', 'LN sau thuế']); r.giam.forEach((x) => hang([x.m, x.gia, x.lai, x.pt, sauThue(x.lai)], [D, D, P, D])); tangB(r.tang); quy(r); de('Mức lợi nhuận mong muốn'); hang(['Mục tiêu trên giá net', s.mucTieu], [P]); hang(['Giá bán cần đặt', r.can], [D]); hang(['Chênh so với giá bán hiện tại', r.lech, r.lechPt], [D, P]); }
     if (k === 'nc') {
-      const r = tinhNangCao(s); if (s.dt) { hang(['Giá dự toán gói thầu', s.dt], [D]); hang(['Giảm so với dự toán', r.giamDt, r.giamDtPt], [D, P]); } hang(['Lãi so với giá net', r.lai, r.pt], [D, P]); hang(['Lợi nhuận cuối cùng', r.ln, r.lnPt], [D, P]).font = { bold: true };
+      const r = tinhNangCao(s); if (s.dt) { hang(['Giá dự toán gói thầu', s.dt], [D]); hang(['Giảm so với dự toán', r.giamDt, r.giamDtPt], [D, P]); } hang(['Lãi so với giá net', r.lai, r.pt], [D, P]); hang(['Tổng chi phí thực hiện', r.tong, r.tongPt], [D, P]); thue(r.ln);
       de('Chi phí thực hiện'); hang(['Lãi vay một năm', s.lai], [P]); hang(['Số ngày thi công', s.ngay], ['0']); hang(['Tỉ lệ vốn vay', s.vay], [P]); dau(['Khoản mục', '% giá dự thầu', 'Số tiền']); r.muc.forEach((p) => hang([p.ten, chia(p.tien, s.gia) * 100, p.tien], [P, D])); hang(['Tổng cộng', r.tongPt, r.tong], [P, D]).font = { bold: true };
-      if (s.dt) { de('Tính ngược từ giá dự toán'); hang(['Giảm so với dự toán', s.mucGiam], [P]); hang(['Giá thầu cần đặt', r.dat], [D]); hang(['So với giá net', r.datPt], [P]); hang(['Lợi nhuận cuối', r.datLn], [D]); }
-      quy(r); tangB(r.tang); de('Bảng biên độ giá'); dau(['Biến động (%)', 'Giá dự thầu', 'Chi phí thực hiện', 'Lợi nhuận thực', 'LN / giá net (%)', ...(s.dt ? ['Giảm so với dự toán (%)'] : [])]); r.hang.forEach((x) => hang([x.m, x.gia, x.cp, x.ln, x.pt, ...(s.dt ? [x.soDt] : [])], [D, D, D, P, P]));
+      if (s.dt) { de('Tính ngược từ giá dự toán'); hang(['Giảm so với dự toán', s.mucGiam], [P]); hang(['Giá thầu cần đặt', r.dat], [D]); hang(['So với giá net', r.datPt], [P]); hang(['Lợi nhuận trước thuế', r.datLn], [D]); hang(['Lợi nhuận sau thuế', sauThue(r.datLn)], [D]); }
+      quy(r); tangB(r.tang); de('Bảng biên độ giá'); dau(['Biến động (%)', 'Giá dự thầu', 'Chi phí thực hiện', 'LN trước thuế', 'LN trước thuế / giá net (%)', 'LN sau thuế', ...(s.dt ? ['Giảm so với dự toán (%)'] : [])]); r.hang.forEach((x) => hang([x.m, x.gia, x.cp, x.ln, x.pt, sauThue(x.ln), ...(s.dt ? [x.soDt] : [])], [D, D, D, P, D, P]));
     }
-    if (k === 'dg') { const r = tinhDonGian(s); hang(['Giảm giá', r.giam, s.giam], [D, P]); hang(['Giá bán sau giảm giá', r.sau], [D]); hang(['Lãi trước chi phí', r.lai], [D]); hang(['Chi phí khác', r.phi, s.phi], [D, P]); r.muc.forEach((p) => hang([p.ten, p.tien], [D])); hang(['Lợi nhuận cuối cùng', r.ln, r.pt], [D, P]).font = { bold: true }; }
+    if (k === 'dg') { const r = tinhDonGian(s); hang(['Giảm giá', r.giam, s.giam], [D, P]); hang(['Giá bán sau giảm giá', r.sau], [D]); hang(['Lãi trước chi phí', r.lai], [D]); hang(['Chi phí khác', r.phi, s.phi], [D, P]); r.muc.forEach((p) => hang([p.ten, p.tien], [D])); thue(r.ln); }
   }
   if (await luuFile(new Blob([await wb.xlsx.writeBuffer()], { type: XL }), 'Tinh-gia-thau-' + tenNgay() + '.xlsx')) bao('Đã xuất bảng tính thầu ra Excel.');
 }
@@ -1267,7 +1274,7 @@ const HD_THAU = {
   thbomuc(b) { const [o, k] = layO(b.dataset.v); o[k] = o[k].filter((v) => v !== +b.dataset.k); luuThau(); veGiu(); },
   thbophi(b) { th[b.dataset.v].them.splice(+b.dataset.k, 1); luuThau(); veGiu(); },
   thvidu() { const f = () => { Object.assign(th[th.tab], th.tab === 'bl' ? { net: 25e6, gia: 50e6 } : { net: 14e8, gia: 16e8 }, th.tab === 'nc' ? { dt: 2e9 } : {}); luuThau(); dongHop(); veGiu(); }; if (th[th.tab].net || th[th.tab].gia) hop(`<h2>Thay số đang nhập bằng số ví dụ?</h2><div class="hang">${NUT_HUY}<button type="button" class="nut chinh" data-h="ok">Điền số ví dụ</button></div>`, f); else f(); },
-  thxoa() { hop(`<h2>Xóa trắng bảng tính này?</h2><p>Các ô tiền về trống, các tỉ lệ % về mặc định. Số liệu dự án không bị ảnh hưởng.</p><div class="hang">${NUT_HUY}<button type="button" class="nut xoa" data-h="ok">Xóa trắng</button></div>`, () => { th[th.tab] = thauTrong()[th.tab]; luuThau(); dongHop(); veGiu(); }); },
+  thxoa() { hop(`<h2>Xóa trắng bảng tính này?</h2><p>Các ô tiền về trống, các tỉ lệ % về mặc định, riêng thuế TNDN giữ nguyên. Số liệu dự án không bị ảnh hưởng.</p><div class="hang">${NUT_HUY}<button type="button" class="nut xoa" data-h="ok">Xóa trắng</button></div>`, () => { th[th.tab] = thauTrong()[th.tab]; luuThau(); dongHop(); veGiu(); }); },
 };
 function guiThau(f) {
   const v = f.dataset.v, i = f.querySelector('input');
