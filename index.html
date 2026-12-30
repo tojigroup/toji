@@ -105,6 +105,40 @@ table{font-size:14px}th,td{padding:10px 8px}tbody th,tfoot th,thead .ten{positio
 /* Màn hình máy tính lớn: phóng to để đọc từ xa */
 @media(min-width:1800px) and (pointer:fine){body{zoom:1.2}}
 @media(min-width:2400px) and (pointer:fine){body{zoom:1.5}}
+.tot{color:#00701a}
+.chia{display:grid;grid-template-columns:minmax(0,var(--trai,38%)) 20px minmax(0,1fr);align-items:stretch}.cotc,.cot{display:flex;flex-direction:column;gap:20px}.cot{gap:16px}
+.keo{cursor:col-resize;touch-action:none;display:flex;justify-content:center;border-radius:8px}.keo::before{content:"";width:4px;border-radius:4px;background:var(--ke)}.keo::after{content:"";position:sticky;top:45vh;margin-left:-9px;width:14px;height:52px;border-radius:8px;border:1px solid var(--vien);background:#fff}.keo:hover::before,.keo.dang::before{background:var(--x)}.keo.dang::after,.keo:hover::after{border-color:var(--x)}
+.chia .kpis{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.chia .kpi.to{grid-column:auto}
+.phi{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}.phi .o{flex:1 1 150px}.phi+.phi{margin-top:12px}h3+.phi{margin-top:10px}.cot>.phi+.phi{margin-top:0}
+.dvi{display:inline-flex;border:1px solid var(--vien);border-radius:10px;overflow:hidden}.dvi button{border:0;background:#fff;min-width:44px;min-height:44px;font-weight:600;cursor:pointer}.dvi button[aria-pressed=true]{background:var(--x);color:#fff}
+.themphi{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:12px}.themphi input{flex:1 1 170px;width:auto}
+.mucs{margin-bottom:12px}.mucs form{flex-direction:row;gap:8px}.mucs form input{width:76px}
+.luoi.hai{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));margin:0}.ra{margin-top:10px;line-height:1.6}.ra:empty{display:none}.luoi.hai>.ra{margin:0;align-self:center}
+tr.moc td{background:var(--nh)}
+.kpi strong{white-space:normal;overflow-wrap:anywhere}
+.tuoi>div{grid-template-columns:116px minmax(40px,1fr) minmax(78px,var(--so,78px))}.tuoi.r>div{grid-template-columns:100px minmax(40px,1fr) minmax(78px,var(--so,78px)) minmax(120px,var(--mat,138px))}.tuoi em{text-align:right}
+.buoc{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(110px,var(--so,110px)) 70px}
+.nhay td{text-align:center}.nhay td b{display:block}.nhay td small{font-size:13px;color:inherit}.nhay thead th{text-align:center}
+@media(max-width:1000px),(max-height:500px) and (pointer:coarse){.chia{grid-template-columns:minmax(0,1fr);gap:14px}.keo{display:none}}
+@media(max-width:820px),(max-height:500px) and (pointer:coarse){
+.chia .kpis{grid-template-columns:1fr 1fr}.chia .kpi.to{grid-column:1/-1}.cotc{gap:14px}
+.tuoi>div{grid-template-columns:98px minmax(30px,1fr) minmax(62px,var(--so,62px))}.tuoi.r>div{grid-template-columns:84px minmax(30px,1fr) minmax(60px,var(--so,60px))}.tuoi.r em{grid-column:1/4}
+.buoc{grid-template-columns:1fr auto 58px}
+nav button{font-size:12.5px;padding:0 1px;letter-spacing:-.01em}
+}
+@media(max-width:1180px) and (min-width:821px){header .trong{gap:12px 16px}nav button{padding:0 10px}header img{width:150px}}
+.doc{color:var(--mu);font-weight:500;font-size:13.5px;min-height:20px}.phi .doc:empty,.dongs .doc:empty,.cot .doc:empty,#hop .doc:empty{display:none}
+.ba b{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:820px),(max-height:500px) and (pointer:coarse){.buoc{grid-template-columns:minmax(0,1fr) auto 58px}}
+.buoc>div{overflow-wrap:anywhere}
+.chia .kpis.bon{grid-template-columns:repeat(2,minmax(0,1fr))}.nhay thead th.l{text-align:left}
+@media(max-width:820px),(max-height:500px) and (pointer:coarse){
+nav button{flex:1 1 auto;white-space:nowrap;font-size:12.5px}.tabs{width:100%;flex-wrap:nowrap}.tabs .nut{flex:1 1 auto;padding:0 6px;font-size:14px}}
+@media(max-width:559px){.chia .kpis.bon .kpi:last-child{grid-column:1/-1}.luoi .tg,.dongs .ct label:nth-child(2),.dongs .dt label:nth-child(3),.dongs .dt label:nth-child(4){grid-column:1/-1}}
+.dongs>div{align-items:start}
+@media(min-width:560px){.luoi label.o{justify-content:flex-start}}
+@media(min-width:821px){.dongs .dt{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.dongs .ct{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.dongs .nut.xoa{margin-top:25px;justify-self:start}}
+@media(min-width:1250px){.dongs .ct{grid-template-columns:1.5fr minmax(185px,1fr) 1.7fr auto}}
 </style>
 </head>
 <body>
@@ -599,7 +633,7 @@ function docNgay(v) {
 }
 const maMoi = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 
-const duLieuTrong = () => ({ v: 1, viDu: false, thue: 20, vat: 10, phanLoai: [...PHAN_LOAI_GOC], truong: [], duAn: [], saoLuu: null, sua: null });
+const duLieuTrong = () => ({ v: 1, viDu: false, thue: 20, vat: 10, phanLoai: [...PHAN_LOAI_GOC], truong: [], duAn: [], saoLuu: null, sua: null, dungDonVi: false });
 const duAnTrong = (db) => ({ id: maMoi(), ten: '', loai: '', khach: '', tt: 'Đang làm', nam: new Date().getFullYear(), hd: null, vat: db.vat, von: null, lai: null, ngay: null, vay: null, coc: null, laiCoc: null, ngayCoc: null, khac: null, ct: [], dot: [], them: {}, ghiChu: '' });
 
 const cong = (a, f) => a.reduce((t, x) => t + (f(x) || 0), 0);
@@ -731,12 +765,19 @@ function duLieuViDu(nay) {
   return db;
 }
 
+/* Giá HĐ từ 1.000 tỷ trở lên: gần như chắc chắn người nhập gõ bằng đồng */
+const laDong = (p) => p.hd >= 1e6;
+function doiTrieu(p) {
+  const f = (o, K) => K.forEach((k) => { if (typeof o[k] === 'number') o[k] = Math.round(o[k]) / 1e6; });
+  f(p, ['hd', 'von', 'coc', 'khac']); p.ct.forEach((x) => f(x, ['tien'])); p.dot.forEach((x) => f(x, ['tien', 'thu'])); return p;
+}
+
 /* Làm sạch dữ liệu đọc từ bộ nhớ máy, để bản cũ hoặc hỏng không làm sập trang */
 function chuanHoa(o) {
   const g = duLieuTrong();
   if (!o || typeof o !== 'object' || !Array.isArray(o.duAn)) return g;
   const so = (v) => typeof v === 'number' && Number.isFinite(v) ? v : null;
-  const db = { ...g, viDu: !!o.viDu, thue: so(o.thue) ?? 20, vat: so(o.vat) ?? 10, saoLuu: o.saoLuu || null, sua: o.sua || null };
+  const db = { ...g, viDu: !!o.viDu, thue: so(o.thue) ?? 20, vat: so(o.vat) ?? 10, saoLuu: o.saoLuu || null, sua: o.sua || null, dungDonVi: !!o.dungDonVi };
   if (Array.isArray(o.phanLoai) && o.phanLoai.length) db.phanLoai = [...new Set(o.phanLoai.map(sach).filter(Boolean))];
   if (Array.isArray(o.truong)) db.truong = [...new Set(o.truong.map(sach).filter(Boolean))];
   db.duAn = o.duAn.map((p) => {
@@ -760,17 +801,20 @@ const X_XANH = 'FF00701A', X_NHAT = 'FFE3F2E6', X_XAM = 'FFEDEDED';
 /* [khóa, tiêu đề, bắt buộc, độ rộng, định dạng, tự tính] */
 const COT_DA = [
   ['stt', 'STT', 0, 6, '0'], ['ten', 'Tên dự án', 1, 42], ['khach', 'Khách hàng', 0, 28], ['loai', 'Phân loại', 1, 18], ['tt', 'Trạng thái', 0, 14], ['nam', 'Năm', 0, 8, '0'],
-  ['hd', 'Giá HĐ trước VAT', 1, 14, '#,##0.##'], ['vat', 'VAT (%)', 0, 9, '0.##'], ['sauVat', 'Giá HĐ sau VAT', 0, 14, '#,##0.0', 1], ['von', 'Giá vốn', 1, 14, '#,##0.##'],
-  ['lai', 'Lãi vay (%/năm)', 0, 11, '0.##'], ['ngay', 'Số ngày vay', 0, 10, '0'], ['vay', 'Tỉ lệ vay của vốn (%)', 0, 12, '0.##'], ['coc', 'Tiền cọc đã nhận', 0, 14, '#,##0.##'],
-  ['laiCoc', '% cho vay cọc (/năm)', 0, 12, '0.##'], ['ngayCoc', 'Số ngày cho vay cọc', 0, 12, '0'], ['khac', 'Chi phí khác', 0, 13, '#,##0.##'],
-  ['ln', 'Tổng lợi nhuận', 0, 14, '#,##0.0', 1], ['thue', 'Thuế TNDN', 0, 13, '#,##0.0', 1], ['rong', 'Lãi sau thuế', 0, 14, '#,##0.0', 1], ['dt', 'LN/DT', 0, 9, '0.0%', 1], ['lv', 'LN/vốn', 0, 9, '0.0%', 1], ['ghiChu', 'Ghi chú', 0, 30],
+  ['hd', 'Giá HĐ trước VAT', 1, 20, '#,##0'], ['vat', 'VAT (%)', 0, 9, '0.##'], ['sauVat', 'Giá HĐ sau VAT', 0, 20, '#,##0', 1], ['von', 'Giá vốn', 1, 20, '#,##0'],
+  ['lai', 'Lãi vay (%/năm)', 0, 11, '0.##'], ['ngay', 'Số ngày vay', 0, 10, '0'], ['vay', 'Tỉ lệ vay của vốn (%)', 0, 12, '0.##'], ['coc', 'Tiền cọc đã nhận', 0, 20, '#,##0'],
+  ['laiCoc', '% cho vay cọc (/năm)', 0, 12, '0.##'], ['ngayCoc', 'Số ngày cho vay cọc', 0, 12, '0'], ['khac', 'Chi phí khác', 0, 18, '#,##0'],
+  ['ln', 'Tổng lợi nhuận', 0, 20, '#,##0', 1], ['thue', 'Thuế TNDN', 0, 18, '#,##0', 1], ['rong', 'Lãi sau thuế', 0, 20, '#,##0', 1], ['dt', 'LN/DT', 0, 9, '0.0%', 1], ['lv', 'LN/vốn', 0, 9, '0.0%', 1], ['ghiChu', 'Ghi chú', 0, 30],
 ];
-const COT_NO = [['ten', 'Tên dự án', 1, 42], ['dot', 'Đợt thanh toán', 0, 26], ['han', 'Ngày đến hạn', 1, 14, 'dd/mm/yyyy'], ['tien', 'Phải thu', 1, 14, '#,##0.##'], ['thu', 'Đã thu', 0, 14, '#,##0.##'], ['con', 'Còn lại', 0, 14, '#,##0.0', 1], ['pt', 'Người phụ trách', 0, 18], ['gc', 'Ghi chú', 0, 32]];
-const COT_CP = [['ten', 'Tên dự án', 1, 42], ['nhom', 'Nhóm chi phí', 1, 16], ['khoan', 'Khoản mục', 1, 32], ['tien', 'Số tiền', 1, 14, '#,##0.##'], ['gc', 'Diễn giải', 0, 48]];
+const COT_NO = [['ten', 'Tên dự án', 1, 42], ['dot', 'Đợt thanh toán', 0, 26], ['han', 'Ngày đến hạn', 1, 14, 'dd/mm/yyyy'], ['tien', 'Phải thu', 1, 20, '#,##0'], ['thu', 'Đã thu', 0, 20, '#,##0'], ['con', 'Còn lại', 0, 20, '#,##0', 1], ['pt', 'Người phụ trách', 0, 18], ['gc', 'Ghi chú', 0, 32]];
+const COT_CP = [['ten', 'Tên dự án', 1, 42], ['nhom', 'Nhóm chi phí', 1, 16], ['khoan', 'Khoản mục', 1, 32], ['tien', 'Số tiền', 1, 20, '#,##0'], ['gc', 'Diễn giải', 0, 48]];
 const BI_DANH = { tenduan: 'ten', congtrinh: 'ten', tencongtrinh: 'ten', khachhang: 'khach', chudautu: 'khach', phanloai: 'loai', loaiduan: 'loai', trangthai: 'tt', nam: 'nam', giahdtruocvat: 'hd', giatrihdtruocvat: 'hd', hdtruocvat: 'hd', vat: 'vat', 'vat%': 'vat', giavon: 'von', giavontruocvat: 'von', laivay: 'lai', 'laivay%nam': 'lai', 'laivay%': 'lai', songayvay: 'ngay', tilevaycuavon: 'vay', 'tilevaycuavon%': 'vay', tiencocdanhan: 'coc', tiencoc: 'coc', tiencocducnhan: 'coc', '%chovaycocnam': 'laiCoc', '%chovaycoc': 'laiCoc', songaychovaycoc: 'ngayCoc', chiphikhac: 'khac', ghichu: 'ghiChu' };
 const COT_BO = new Set(['stt', 'giahdsauvat', 'giatrihdsauvat', 'hdsauvat', 'tongloinhuan', 'thuetndn', 'thuetndn20%', 'laisauthue', 'lndt', 'lnvon']);
 
 const chuCot = (n) => { let s = ''; while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = (n - r - 1) / 26; } return s; };
+
+/* bên trong lưu triệu đồng, file Excel ghi bằng đồng */
+const raDong = (v) => typeof v === 'number' ? Math.round(v * 1e6) : v, X_TIEN = new Set(['hd', 'von', 'coc', 'khac']);
 
 async function taoExcel(db, L, trong) {
   const wb = new ExcelJS.Workbook();
@@ -805,7 +849,7 @@ async function taoExcel(db, L, trong) {
 
   /* Dự án */
   const cot = [...COT_DA, ...db.truong.map((t) => ['+' + t, t, 0, 20])];
-  dauDe(da, cot, 'Đơn vị tiền: TRIỆU ĐỒNG. Cột có dấu * bắt buộc nhập. Cột xám tự tính, không cần nhập. Mỗi dòng một dự án.');
+  dauDe(da, cot, 'Đơn vị tiền: ĐỒNG, nhập đủ số, ví dụ 24500000000. Cột có dấu * bắt buộc nhập. Cột xám tự tính, không cần nhập. Mỗi dòng một dự án.');
   const vt = {}; cot.forEach(([k], i) => { vt[k] = chuCot(i + 1); });
   const DS = trong ? [] : L, cuoi = 2 + Math.max(200, DS.length + 50);
   kieu(da, cot, 3, cuoi);
@@ -816,46 +860,46 @@ async function taoExcel(db, L, trong) {
     if (p) for (const [k] of cot) {
       if (k === 'stt') da.getCell(v(k)).value = r - 2;
       else if (k[0] === '+') da.getCell(v(k)).value = p.them[k.slice(1)] || null;
-      else if (!['sauVat', 'ln', 'thue', 'rong', 'dt', 'lv'].includes(k)) da.getCell(v(k)).value = p[k] === '' ? null : p[k];
+      else if (!['sauVat', 'ln', 'thue', 'rong', 'dt', 'lv'].includes(k)) da.getCell(v(k)).value = p[k] === '' ? null : X_TIEN.has(k) ? raDong(p[k]) : p[k];
     }
     const co = 'IF(' + v('hd') + '="","",', kq = (x) => p ? (x ?? '') : '';
     const F = (k, f, x) => { da.getCell(v(k)).value = { formula: co + f + ')', result: kq(x) }; };
-    F('sauVat', `${v('hd')}*(1+N(${v('vat')})/100)`, p && p.sauVat);
-    F('ln', `${v('hd')}-N(${v('von')})-N(${v('von')})*N(${v('vay')})/100*N(${v('lai')})/100*N(${v('ngay')})/365+N(${v('coc')})*N(${v('laiCoc')})/100*N(${v('ngayCoc')})/365-N(${v('khac')})`, p && p.ln);
-    F('thue', `MAX(0,${v('ln')})*'Danh mục'!$D$2/100`, p && p.thue);
-    F('rong', `${v('ln')}-${v('thue')}`, p && p.rong);
+    F('sauVat', `${v('hd')}*(1+N(${v('vat')})/100)`, p && raDong(p.sauVat));
+    F('ln', `${v('hd')}-N(${v('von')})-N(${v('von')})*N(${v('vay')})/100*N(${v('lai')})/100*N(${v('ngay')})/365+N(${v('coc')})*N(${v('laiCoc')})/100*N(${v('ngayCoc')})/365-N(${v('khac')})`, p && raDong(p.ln));
+    F('thue', `MAX(0,${v('ln')})*'Danh mục'!$D$2/100`, p && raDong(p.thue));
+    F('rong', `${v('ln')}-${v('thue')}`, p && raDong(p.rong));
     F('dt', `IF(${v('hd')}=0,"",${v('ln')}/${v('hd')})`, p && p.dt);
     F('lv', `IF(N(${v('von')})=0,"",${v('ln')}/${v('von')})`, p && p.lv);
     da.getCell(v('loai')).dataValidation = { type: 'list', allowBlank: true, formulae: [DMLOAI], showErrorMessage: true, errorTitle: 'Phân loại', error: 'Hãy chọn trong danh sách. Muốn thêm loại mới, gõ vào trang Danh mục.' };
     da.getCell(v('tt')).dataValidation = { type: 'list', allowBlank: true, formulae: ["'Danh mục'!$B$2:$B$3"], showErrorMessage: true, errorTitle: 'Trạng thái', error: 'Chọn Đang làm hoặc Hoàn thành.' };
-    for (const k of ['hd', 'von', 'coc', 'khac']) da.getCell(v(k)).dataValidation = so(0, 1e9, 'Nhập số tiền, đơn vị triệu đồng, không âm.');
+    for (const k of ['hd', 'von', 'coc', 'khac']) da.getCell(v(k)).dataValidation = so(0, 1e15, 'Nhập số tiền bằng đồng, không âm.');
     for (const k of ['vat', 'lai', 'vay', 'laiCoc']) da.getCell(v(k)).dataValidation = so(0, 100, 'Nhập số từ 0 đến 100. Ví dụ 9% thì gõ 9.');
     for (const k of ['ngay', 'ngayCoc']) da.getCell(v(k)).dataValidation = so(0, 20000, 'Nhập số ngày.');
   }
   /* Công nợ */
-  dauDe(no, COT_NO, 'Mỗi dòng một đợt thanh toán, số tiền GỒM VAT, đơn vị triệu đồng. Không ghi lại tiền cọc ở đây vì đã có ở trang Dự án.');
+  dauDe(no, COT_NO, 'Mỗi dòng một đợt thanh toán, số tiền GỒM VAT, đơn vị đồng. Không ghi lại tiền cọc ở đây vì đã có ở trang Dự án.');
   const D = DS.flatMap((p) => p.dot.map((d) => [p, d])), cN = 2 + Math.max(300, D.length + 100);
   kieu(no, COT_NO, 3, cN);
   const DMTEN = `OFFSET('Dự án'!$B$3,0,0,MAX(1,COUNTA('Dự án'!$B$3:$B$${cuoi})),1)`;
   const tenDs = () => ({ type: 'list', allowBlank: true, formulae: [DMTEN], showErrorMessage: true, errorTitle: 'Tên dự án', error: 'Hãy chọn tên đã có ở trang Dự án.' });
   for (let r = 3; r <= cN; r++) {
     const x = D[r - 3];
-    if (x) { const [p, d] = x; [p.ten, d.ten, d.han ? new Date(d.han + 'T00:00:00Z') : null, d.tien, d.thu, null, d.pt, d.gc].forEach((v, i) => { no.getCell(r, i + 1).value = v === '' ? null : v; }); }
-    no.getCell('F' + r).value = { formula: `IF(D${r}="","",D${r}-N(E${r}))`, result: x ? x[1].tien - x[1].thu : '' };
+    if (x) { const [p, d] = x; [p.ten, d.ten, d.han ? new Date(d.han + 'T00:00:00Z') : null, raDong(d.tien), raDong(d.thu), null, d.pt, d.gc].forEach((v, i) => { no.getCell(r, i + 1).value = v === '' ? null : v; }); }
+    no.getCell('F' + r).value = { formula: `IF(D${r}="","",D${r}-N(E${r}))`, result: x ? raDong(x[1].tien - x[1].thu) : '' };
     no.getCell('A' + r).dataValidation = tenDs();
     no.getCell('C' + r).dataValidation = { type: 'date', operator: 'greaterThan', allowBlank: true, formulae: [new Date(Date.UTC(1995, 0, 1))], showErrorMessage: true, errorTitle: 'Ngày', error: 'Nhập ngày dạng ngày/tháng/năm, ví dụ 31/12/2026.' };
-    for (const k of ['D', 'E']) no.getCell(k + r).dataValidation = so(0, 1e9, 'Nhập số tiền, đơn vị triệu đồng.');
+    for (const k of ['D', 'E']) no.getCell(k + r).dataValidation = so(0, 1e15, 'Nhập số tiền bằng đồng.');
   }
   /* Chi phí */
-  dauDe(cp, COT_CP, 'Không bắt buộc. Khai khoản mục nào thì tổng các khoản sẽ thay cho cột Giá vốn hoặc Chi phí khác ở trang Dự án.');
+  dauDe(cp, COT_CP, 'Đơn vị đồng. Không bắt buộc. Khai khoản mục nào thì tổng các khoản sẽ thay cho cột Giá vốn hoặc Chi phí khác ở trang Dự án.');
   const C = DS.flatMap((p) => p.ct.map((c) => [p, c])), cC = 2 + Math.max(300, C.length + 100);
   kieu(cp, COT_CP, 3, cC);
   for (let r = 3; r <= cC; r++) {
     const x = C[r - 3];
-    if (x) [x[0].ten, x[1].nhom === 'von' ? 'Giá vốn' : 'Chi phí khác', x[1].ten, x[1].tien, x[1].gc || null].forEach((v, i) => { cp.getCell(r, i + 1).value = v; });
+    if (x) [x[0].ten, x[1].nhom === 'von' ? 'Giá vốn' : 'Chi phí khác', x[1].ten, raDong(x[1].tien), x[1].gc || null].forEach((v, i) => { cp.getCell(r, i + 1).value = v; });
     cp.getCell('A' + r).dataValidation = tenDs();
     cp.getCell('B' + r).dataValidation = { type: 'list', allowBlank: true, formulae: ["'Danh mục'!$C$2:$C$3"], showErrorMessage: true, errorTitle: 'Nhóm chi phí', error: 'Chọn Giá vốn hoặc Chi phí khác.' };
-    cp.getCell('D' + r).dataValidation = so(0, 1e9, 'Nhập số tiền, đơn vị triệu đồng.');
+    cp.getCell('D' + r).dataValidation = so(0, 1e15, 'Nhập số tiền bằng đồng.');
   }
   /* Hướng dẫn */
   hd.getColumn(1).width = 30; hd.getColumn(2).width = 16; hd.getColumn(3).width = 92;
@@ -872,9 +916,9 @@ async function taoExcel(db, L, trong) {
   dong('Khách hàng', 'Tùy chọn', 'Ví dụ: Điện lực huyện B.');
   dong('Phân loại', 'Bắt buộc', 'Bấm vào ô rồi chọn trong danh sách: ' + db.phanLoai.join(', ') + '.');
   dong('Trạng thái, Năm', 'Tùy chọn', 'Để trống thì hiểu là Đang làm và năm hiện tại.');
-  dong('Giá HĐ trước VAT', 'Bắt buộc', 'Triệu đồng. Ví dụ 24,5 tỷ thì nhập 24500.');
+  dong('Giá HĐ trước VAT', 'Bắt buộc', 'Nhập đủ số bằng đồng. Ví dụ 24,5 tỷ thì nhập 24500000000, Excel tự thêm dấu ngăn cách.');
   dong('VAT (%)', 'Tùy chọn', 'Ví dụ 10% thì nhập 10. Để trống thì lấy ' + soNhap(db.vat) + '%.');
-  dong('Giá vốn', 'Bắt buộc', 'Triệu đồng, chưa gồm VAT.');
+  dong('Giá vốn', 'Bắt buộc', 'Bằng đồng, chưa gồm VAT.');
   dong('Lãi vay, Số ngày vay, Tỉ lệ vay', 'Tùy chọn', 'Lãi vay = giá vốn × tỉ lệ vay × lãi vay một năm × số ngày / 365. Không vay thì để trống.');
   dong('Tiền cọc, % và số ngày cho vay cọc', 'Tùy chọn', 'Lãi gửi cọc = tiền cọc × % một năm × số ngày / 365, được cộng vào lợi nhuận.');
   dong('Chi phí khác', 'Tùy chọn', 'Các khoản ngoài giá vốn và lãi vay: bảo lãnh, bảo hiểm, đi lại, thí nghiệm.');
@@ -911,6 +955,10 @@ async function docExcel(buf, goc) {
   }
   const td = ws && tieuDe(ws);
   if (!td) throw new Error('Không thấy cột "Tên dự án" trong file. Hãy dùng file mẫu của dashboard.');
+  /* file cũ ghi "TRIỆU ĐỒNG" ở dòng đầu, file mới ghi "ĐỒNG". File tự làm không ghi đơn vị thì đoán theo độ lớn */
+  let dau = ''; for (let r = 1; r < td.r; r++) ws.getRow(r).eachCell((c) => { dau += khoa(giaTri(c)); });
+  let trieuDong = dau.includes('trieudong'); const coDv = trieuDong || dau.includes('donvitiendong');
+  if (!coDv) { const i = td.m.find(([, v]) => BI_DANH[khoa(v)] === 'hd'); let mx = 0; if (i) for (let r = td.r + 1; r <= Math.min(ws.rowCount, 3000); r++) mx = Math.max(mx, docSo(giaTri(ws.getCell(r, i[0]))) || 0); trieuDong = mx < 1e6; luuY.push('File không ghi đơn vị tiền, dashboard đang hiểu là ' + (trieuDong ? 'triệu đồng' : 'đồng')); }
   const thieuFile = { no: !tim('Công nợ'), cp: !tim('Chi phí') };
   const db = duLieuTrong(); db.vat = goc.vat; db.thue = goc.thue;
   const dm = tim('Danh mục');
@@ -927,6 +975,7 @@ async function docExcel(buf, goc) {
   for (const [k, t] of [['loai', 'Phân loại'], ['hd', 'Giá HĐ trước VAT'], ['von', 'Giá vốn']]) if (!(k in cot)) throw new Error('File thiếu cột bắt buộc "' + t + '".');
   const PT = new Set(['vat', 'lai', 'vay', 'laiCoc']);
   const laySo = (w, r, i, pt) => { const c = w.getCell(r, i), v = giaTri(c); if (v === undefined || v instanceof Date) return NaN; let n = docSo(v, pt); if (pt && typeof v === 'number' && /%/.test(c.numFmt || '')) n = Math.round(n * 1e8) / 1e6; return n; };
+  const layTien = (w, r, i) => { const n = laySo(w, r, i); return n && !trieuDong ? Math.round(n) / 1e6 : n; };
   const theoTen = new Map(), tenLoi = new Set(), KT = [];
   let trongLT = 0;
   for (let r = td.r + 1; r <= ws.rowCount && trongLT < 500; r++) {
@@ -938,7 +987,7 @@ async function docExcel(buf, goc) {
     const l = ch('loai'); p.loai = db.phanLoai.find((x) => khoa(x) === khoa(l)) || l;
     const t = ch('tt'); p.tt = t ? TRANG_THAI.find((x) => khoa(x) === khoa(t)) || t : TRANG_THAI[0];
     if ('nam' in cot) { const n = laySo(ws, r, cot.nam); if (n !== null) p.nam = n; }
-    for (const k of ['hd', 'vat', 'von', 'lai', 'ngay', 'vay', 'coc', 'laiCoc', 'ngayCoc', 'khac']) if (k in cot) { const n = laySo(ws, r, cot[k], PT.has(k)); p[k] = k === 'vat' && n === null ? db.vat : n; }
+    for (const k of ['hd', 'vat', 'von', 'lai', 'ngay', 'vay', 'coc', 'laiCoc', 'ngayCoc', 'khac']) if (k in cot) { const n = X_TIEN.has(k) ? layTien(ws, r, cot[k]) : laySo(ws, r, cot[k], PT.has(k)); p[k] = k === 'vat' && n === null ? db.vat : n; }
     for (const [i, v] of them) { const x = giaTri(ws.getCell(r, i)); const s = x instanceof Date ? ngayVN(docNgay(x)) : sach(x); if (s) p.them[v] = s; }
     KT.push([r, p]); if (p.ten && !theoTen.has(khoaTen(p.ten))) theoTen.set(khoaTen(p.ten), p);
   }
@@ -951,7 +1000,7 @@ async function docExcel(buf, goc) {
       if (!Object.values(c).some((i) => { const v = giaTri(w.getCell(r, i)); return v !== null && v !== undefined && sach(v) !== ''; })) { tr++; continue; } tr = 0;
       const g = (k) => k in c ? giaTri(w.getCell(r, c[k])) : null, p = theoTen.get(khoaTen(g('ten')));
       if (!p) { loi.push([ten, r, sach(g('ten')) ? 'Tên dự án "' + sach(g('ten')) + '" không có ở trang Dự án' : 'Chưa ghi tên dự án']); continue; }
-      f(p, g, (k) => k in c ? laySo(w, r, c[k]) : null, r);
+      f(p, g, (k) => k in c ? layTien(w, r, c[k]) : null, r);
     }
   };
   docPhu('Công nợ', { tenduan: 'ten', dotthanhtoan: 'dot', dot: 'dot', ngaydenhan: 'han', phaithu: 'tien', dathu: 'thu', nguoiphutrach: 'pt', ghichu: 'gc' }, (p, g, s, r) => {
@@ -971,10 +1020,11 @@ async function docExcel(buf, goc) {
     if (p.ctLoi) { p.ct = []; delete p.ctLoi; luuY.push('"' + p.ten + '": trang Chi phí có dòng sai nên giữ tổng ở trang Dự án và bỏ phần tách khoản'); }
     for (const [n, k, t] of [['von', 'von', 'Giá vốn'], ['khac', 'khac', 'Chi phí khác']]) {
       const c = p.ct.filter((x) => x.nhom === n); if (!c.length) continue; const s = cong(c, (x) => x.tien);
-      if (p[k] !== null && Math.abs(s - p[k]) > 0.05) luuY.push('"' + p.ten + '": ' + t + ' ghi ' + soNhap(p[k]) + ' nhưng các khoản cộng lại là ' + soNhap(s) + ', dashboard dùng ' + soNhap(s)); p[k] = s;
+      if (p[k] !== null && Math.abs(s - p[k]) > 0.05) luuY.push('"' + p.ten + '": ' + t + ' ghi ' + tien(p[k]) + ' nhưng các khoản cộng lại là ' + tien(s) + ', dashboard dùng ' + tien(s)); p[k] = s;
     }
     const e = Object.values(kiemTra(p, db, daCo));
     if (e.length) { e.forEach((m) => loi.push(['Dự án', r, m])); tenLoi.add(p); } else { daCo.add(khoaTen(p.ten)); db.duAn.push(p); }
+    if (!e.length && p.hd < 1) luuY.push('"' + p.ten + '": giá HĐ nhỏ hơn 1 triệu đồng, hãy kiểm tra đã nhập đủ số chưa');
     const x = tinh(p, db.thue, homNay()); if (!e.length && p.dot.length && x.lech > 0.5) luuY.push('"' + p.ten + '": cọc và các đợt cộng lại vượt giá HĐ sau VAT ' + trieu(x.lech) + ' triệu');
   }
   return { db, loi, luuY, thieuFile, tong: KT.length };
@@ -1067,11 +1117,178 @@ function taoPdf(L, o) {
   return d.output('blob');
 }
 
+/* ===== Tính giá thầu EPC. Mọi số tiền ở phần này tính bằng ĐỒNG. ===== */
+const KHO_THAU = 'loi-nhuan-du-an:thau';
+const TAB_THAU = [['bl', 'Bán lẻ'], ['nc', 'Thầu nâng cao'], ['dg', 'Thầu đơn giản']];
+const thauTrong = () => ({
+  tab: 'nc', keo: 38,
+  bl: { net: 0, gia: 0, giam: [2, 3, 5], tang: [5, 10, 15], mucTieu: 25, thuGiam: 30, muon: 70 },
+  nc: { net: 0, gia: 0, dt: 0, lai: 10, ngay: 90, vay: 70, phi: [['Phí vận chuyển', 1], ['Phí nghiệm thu, thanh toán', 1], ['Phí quản lý', 3], ['Chi phí khác', 5]].map(([ten, gt]) => ({ ten, kieu: '%', gt })), them: [], thuGiam: 10, muon: 10, mucGiam: 15, tang: [5, 10, 15], bien: 20, buoc: 2 },
+  dg: { net: 0, gia: 0, giam: 10, phi: 5, them: [] },
+});
+/* đọc lại từ bộ nhớ: giữ đúng khuôn, bỏ giá trị hỏng */
+function chuanThau(o) {
+  const g = thauTrong(); if (!o || typeof o !== 'object') return g;
+  const so = (v, m) => typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : m, kieu = (k) => k === 'd' ? 'd' : '%';
+  if (TAB_THAU.some((t) => t[0] === o.tab)) g.tab = o.tab; g.keo = Math.min(65, Math.max(25, so(o.keo, g.keo)));
+  for (const n of ['bl', 'nc', 'dg']) { const a = o[n] || {}; for (const k in g[n]) {
+    if (typeof g[n][k] === 'number') g[n][k] = so(a[k], g[n][k]);
+    else if (k === 'giam' || k === 'tang') { if (Array.isArray(a[k])) g[n][k] = a[k].filter((v) => so(v, 0) > 0); }
+    else if (k === 'phi') g[n].phi.forEach((p, i) => { const q = a.phi?.[i]; if (q) { p.kieu = kieu(q.kieu); p.gt = so(q.gt, 0); } });
+    else if (k === 'them' && Array.isArray(a.them)) g[n].them = a.them.map((q) => ({ ten: sach(q.ten), kieu: kieu(q.kieu), gt: so(q.gt, 0) })).filter((q) => q.ten);
+  } }
+  return g;
+}
+const tienPhi = (p, gia) => p.kieu === '%' ? gia * p.gt / 100 : p.gt;
+const chia = (a, b) => b > 0 ? a / b : 0;
+const xep = (a) => [...a].sort((x, y) => x - y);
+/* quy đổi giảm giá và điểm % lợi nhuận trên giá net */
+const quyDoi = (s) => { const he = chia(s.gia, s.net), pt = chia(s.gia - s.net, s.net) * 100, mat = s.thuGiam * he; return { he, pt, mat, con: pt - mat, duoc: he ? (pt - s.muon) / he : 0 }; };
+function tinhBanLe(s) {
+  const can = s.net * (1 + s.mucTieu / 100);
+  return { ...quyDoi(s), lai: s.gia - s.net, can, lech: can - s.gia, lechPt: chia(can - s.gia, s.gia) * 100,
+    giam: xep(s.giam).map((m) => { const gia = s.gia * (1 - m / 100); return { m, gia, lai: gia - s.net, pt: chia(gia - s.net, s.net) * 100 }; }),
+    tang: xep(s.tang).map((m) => { const net = s.net * (1 + m / 100); return { m, net, lai: s.gia - net, pt: chia(s.gia - net, net) * 100 }; }) };
+}
+function tinhNangCao(s) {
+  const nh = s.lai * s.ngay / NGAY_NAM * s.vay / 100, muc = [{ ten: 'Phí ngân hàng', kieu: '%', gt: nh }, ...s.phi, ...s.them], cp = (gia) => cong(muc, (p) => tienPhi(p, gia));
+  const tong = cp(s.gia), ln = s.gia - s.net - tong, dat = s.dt * (1 - s.mucGiam / 100), hang = [];
+  for (let m = -s.bien; m <= s.bien + 1e-9; m += s.buoc) { const gia = s.gia * (1 + m / 100), c = cp(gia), l = gia - s.net - c; hang.push({ m, gia, soDt: chia(s.dt - gia, s.dt) * 100, cp: c, ln: l, pt: chia(l, s.net) * 100 }); }
+  return { ...quyDoi(s), nh, muc: muc.map((p) => ({ ...p, tien: tienPhi(p, s.gia) })), tong, tongPt: chia(tong, s.gia) * 100, lai: s.gia - s.net, ln, lnPt: chia(ln, s.net) * 100,
+    giamDt: s.dt - s.gia, giamDtPt: chia(s.dt - s.gia, s.dt) * 100, dat, datPt: chia(dat - s.net, s.net) * 100, datLn: dat - s.net - cp(dat), hang,
+    tang: xep(s.tang).map((m) => { const net = s.net * (1 + m / 100), l = s.gia - net - tong; return { m, net, lai: l, pt: chia(l, net) * 100 }; }) };
+}
+function tinhDonGian(s) {
+  const sau = s.gia * (1 - s.giam / 100), phi = sau * s.phi / 100, muc = s.them.map((p) => ({ ...p, tien: tienPhi(p, sau) })), them = cong(muc, (p) => p.tien), lai = sau - s.net, ln = lai - phi - them;
+  return { sau, giam: s.gia - sau, phi, muc, them, lai, ln, pt: chia(ln, s.net) * 100 };
+}
+
+/* ---- Màn hình ---- */
+let th = thauTrong();
+const docThau = () => { try { th = chuanThau(JSON.parse(localStorage.getItem(KHO_THAU))); } catch (e) { /* giữ bản trống */ } };
+const luuThau = () => { try { localStorage.setItem(KHO_THAU, JSON.stringify(th)); } catch (e) { khoOk = false; } };
+const dong = (v) => soVN(v), pt2 = (v) => soNhap(Math.round((v || 0) * 100) / 100) + '%', gon = (v) => tien(v / 1e6);
+const layO = (d) => { const p = d.split('.'), k = p.pop(); return [p.reduce((o, x) => o[x], th), k]; };
+const vTien = (v) => v ? soVN(v) : '';
+/* t: tiền đồng, p: phần trăm, n: số nguyên */
+function oTh(d, t, kt, u = kt === 't' ? 'đồng' : '%') { const [o, k] = layO(d); return `<label class="o"><span>${t} <i>(${u})</i></span><input data-th="${d}" data-kt="${kt}" inputmode="${kt === 'p' ? 'decimal' : 'numeric'}" autocomplete="off" value="${kt === 't' ? vTien(o[k]) : soNhap(o[k])}">${kt === 't' ? `<small class="doc">${docChu(o[k] / 1e6)}</small>` : ''}</label>`; }
+const dvi = (d, k) => `<span class="dvi" role="group" aria-label="Đơn vị">${[['%', '%'], ['d', 'đ']].map(([v, t]) => `<button type="button" data-a="thkieu" data-v="${d}" data-k="${v}" aria-pressed="${k === v}">${t}</button>`).join('')}</span>`;
+const oPhi = (d, p) => `<div class="phi">${oTh(d + '.gt', h(p.ten), p.kieu === '%' ? 'p' : 't')}${dvi(d, p.kieu)}</div>`;
+const mucHtml = (d, t) => { const [o, k] = layO(d); return `<div class="hang giua mucs"><div class="the-chip" style="margin:0">${xep(o[k]).map((v) => `<span class="chip">${t}${soNhap(v)}%<button type="button" data-a="thbomuc" data-v="${d}" data-k="${v}" aria-label="Bỏ mức ${soNhap(v)}%">×</button></span>`).join('') || '<span class="mu">Chưa có mức nào</span>'}</div><form data-f="thmuc" data-v="${d}"><input aria-label="Thêm mức phần trăm" inputmode="decimal" placeholder="%"><button class="nut">Thêm mức</button></form></div>`; };
+const themPhi = (n) => `<div><h3>Chi phí tùy chọn</h3>${th[n].them.map((p, i) => `<div class="phi">${oTh(n + '.them.' + i + '.gt', h(p.ten), p.kieu === '%' ? 'p' : 't')}${dvi(n + '.them.' + i, p.kieu)}<button type="button" class="nut xoa" data-a="thbophi" data-v="${n}" data-k="${i}" aria-label="Xóa ${h(p.ten)}">Xóa</button></div>`).join('')}<form data-f="thphi" data-v="${n}" class="themphi"><input aria-label="Tên chi phí mới" placeholder="Tên chi phí, ví dụ Bảo lãnh" maxlength="80"><button class="nut">Thêm chi phí</button></form></div>`;
+const khung = (t, g, b) => `<section class="the"><h2>${t}</h2><p class="mu">${g}</p>${b}</section>`;
+const quyHtml = (n, gia) => khung('Quy đổi giảm giá và lợi nhuận', '<span id="o-he"></span>', `<div class="luoi hai"><div>${oTh(n + '.thuGiam', 'Nếu giảm ' + gia, 'p')}<div class="ra" id="o-giam"></div></div><div>${oTh(n + '.muon', 'Muốn LN / giá net còn', 'p')}<div class="ra" id="o-muon"></div></div></div>`);
+function vThau() {
+  const t = th.tab, nut = '<div class="hang" style="gap:10px"><button type="button" class="nut nho" data-a="thvidu">Điền số ví dụ</button><button type="button" class="nut nho" data-a="thxoa">Xóa trắng</button></div>';
+  const trai = t === 'bl' ? `<section class="the cot"><h2>Giá bán lẻ</h2>${oTh('bl.net', 'Giá đầu vào (giá net)', 't')}${oTh('bl.gia', 'Giá bán', 't')}${nut}</section>
+    <section class="the cot"><h2>Mức lợi nhuận mong muốn</h2>${oTh('bl.mucTieu', 'Mục tiêu trên giá net', 'p')}<div class="ra" id="o-muctieu"></div></section>`
+    : t === 'nc' ? `<section class="the cot"><h2>Giá gói thầu</h2>${oTh('nc.net', 'Giá net (giá gốc)', 't')}${oTh('nc.gia', 'Giá dự thầu dự kiến', 't')}${oTh('nc.dt', 'Giá dự toán gói thầu', 't')}${nut}</section>
+    <section class="the cot"><h2>Chi phí thực hiện</h2><div class="luoi" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))">${oTh('nc.lai', 'Lãi vay', 'p', '%/năm')}${oTh('nc.ngay', 'Thi công', 'n', 'ngày')}${oTh('nc.vay', 'Vốn vay', 'p')}</div>
+    <div class="hang" style="gap:8px">${[60, 90, 120].map((n) => `<button type="button" class="nut nho" data-a="thngay" data-v="${n}" aria-pressed="${th.nc.ngay === n}">${n} ngày</button>`).join('')}</div><p class="mu" id="o-nh"></p>${th.nc.phi.map((p, i) => oPhi('nc.phi.' + i, p)).join('')}${themPhi('nc')}</section>`
+      : `<section class="the cot"><h2>Giá gói thầu</h2>${oTh('dg.net', 'Giá net', 't')}${oTh('dg.gia', 'Giá bán (giá dự thầu)', 't')}${oTh('dg.giam', 'Giảm giá', 'p')}${oTh('dg.phi', 'Chi phí khác', 'p')}${nut}</section><section class="the cot">${themPhi('dg')}</section>`;
+  const chon = (k, ds, f) => `<select data-ths="${k}">${ds.map((v) => `<option value="${v}"${th.nc[k] === v ? ' selected' : ''}>${f(v)}</option>`).join('')}</select>`;
+  const tang = (n, gia) => khung('Nếu giá net tăng thêm', 'Giữ nguyên ' + gia + ', chỉ chi phí đầu vào tăng. Đơn vị: đồng', mucHtml(n + '.tang', '+') + '<div id="o-tang"></div>');
+  const phai = '<div id="o-kpi"></div>' + (t === 'bl' ? khung('Nếu giảm giá bán', 'Lợi nhuận tính trên giá net. Đơn vị: đồng', mucHtml('bl.giam', '-') + '<div id="o-bgiam"></div>') + quyHtml('bl', 'giá bán') + tang('bl', 'giá bán')
+    : t === 'nc' ? khung('Chi phí thực hiện gồm những gì', 'Tính trên giá dự thầu. Đơn vị: đồng', '<div id="o-cp"></div>') + khung('Tính ngược từ giá dự toán', 'Muốn giảm bao nhiêu % so với dự toán thì đặt giá nào', `<div class="luoi hai"><div>${oTh('nc.mucGiam', 'Giảm so với dự toán', 'p')}</div><div class="ra" id="o-dat"></div></div>`)
+      + quyHtml('nc', 'giá dự thầu') + tang('nc', 'giá dự thầu') + khung('Bảng biên độ giá', 'Dòng 0% là giá dự thầu đang nhập. Đơn vị: đồng', `<div class="hang" style="margin-bottom:12px"><label class="d">Biên độ${chon('bien', [10, 20, 30], (v) => '±' + v + '%')}</label><label class="d">Bước${chon('buoc', [1, 2, 5], (v) => v + '%')}</label></div><div id="o-bien"></div>`)
+      : khung('Từ giá bán đến lợi nhuận cuối', 'Đơn vị: đồng', '<div id="o-ct"></div>'));
+  return `<div class="hang giua"><div><h1>Tính giá thầu EPC</h1><p class="mu">Nhập giá, kết quả tự tính lại. Tiền tính bằng đồng, tách riêng với số liệu dự án</p></div><div class="hang tabs" style="gap:8px">${TAB_THAU.map(([v, x]) => `<button type="button" class="nut" data-a="thtab" data-v="${v}" aria-pressed="${t === v}">${x}</button>`).join('')}</div></div>
+  <div class="chia" style="--trai:${th.keo}%"><div class="cotc">${trai}</div><div class="keo" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Kéo để đổi độ rộng hai bên" aria-valuemin="25" aria-valuemax="65" aria-valuenow="${Math.round(th.keo)}" title="Kéo để đổi độ rộng, bấm đúp để về mặc định"></div><div class="cotc">${phai}</div></div>`;
+}
+function veThau() {
+  const t = th.tab, s = th[t], O = (k, v) => { const e = $('#o-' + k); if (e) e.innerHTML = v; }, co = s.net > 0 && s.gia > 0, dau = (v) => (v > 0 ? '+' : '') + pt2(v), mau = (v) => v < 0 ? 'do' : 'tot';
+  const K = (a, v, c, k = '') => kpi(a, gon(v), dong(v) + ' đ' + (c ? '<br>' + c : ''), k);
+  if (!co) { document.querySelectorAll('[id^="o-"]').forEach((e) => { e.innerHTML = ''; }); O('kpi', `<section class="the rong0" style="padding:32px 24px"><h2>Chưa có kết quả</h2><p>Nhập giá net và ${t === 'bl' ? 'giá bán' : 'giá dự thầu'} để tính, hoặc bấm "Điền số ví dụ" để xem thử.</p></section>`); }
+  if (t !== 'dg' && co) {
+    const q = quyDoi(s), g = t === 'bl' ? 'giá bán' : 'giá dự thầu', c = t === 'nc' ? ', chưa trừ chi phí thực hiện' : '';
+    O('he', `Giá bằng <b>${soVN(q.he, 2)} lần</b> giá net, nên giảm 1% ${g} là mất <b>${soVN(q.he, 2)} điểm %</b> lợi nhuận trên giá net${c}`);
+    O('giam', `Mất <b class="do">${soVN(q.mat, 2)} điểm %</b>, lợi nhuận trên giá net còn <b class="${mau(q.con)}">${pt2(q.con)}</b> (đang là ${pt2(q.pt)})`);
+    O('muon', q.duoc >= 0 ? `Được giảm tối đa <b class="tot">${pt2(q.duoc)}</b> trên ${g}` : `Đang thấp hơn mức này, cần tăng ${g} thêm <b class="do">${pt2(-q.duoc)}</b>`);
+  }
+  const bTang = (A) => A.length ? bangHtml([['Giá net tăng', 'l'], ['Giá net mới'], ['Lãi còn lại'], ['LN / giá net']], A.map((r) => `<tr>${td('+' + soNhap(r.m) + '%', 'l b')}${td(dong(r.net))}${td(dong(r.lai), am(r.lai))}${td(pt2(r.pt), 'b ' + mau(r.pt))}</tr>`), '', 460) : '';
+  if (t === 'bl' && co) {
+    const r = tinhBanLe(s);
+    O('kpi', `<div class="kpis">${kpi('Lợi nhuận trên giá net', pt2(r.pt), 'Lãi chia cho giá net', 'to')}${K('Lãi', r.lai, '', r.lai < 0 ? 'xau' : '')}${kpi('Hệ số giá bán / net', soVN(r.he, 2) + ' lần', 'Giá bán chia cho giá net')}</div>`);
+    O('muctieu', Math.abs(r.lech) < 0.5 ? 'Giá bán hiện tại đúng bằng mục tiêu' : `Cần ${r.lech > 0 ? 'tăng' : 'giảm'} giá bán <b class="${r.lech > 0 ? 'tot' : 'do'}">${dong(Math.abs(r.lech))} đ</b> (${dau(r.lechPt)})<br>Giá bán mới: <b>${dong(r.can)} đ</b>`);
+    O('bgiam', r.giam.length ? bangHtml([['Giảm giá', 'l'], ['Giá bán mới'], ['Lãi còn lại'], ['LN / giá net']], r.giam.map((x) => `<tr>${td('-' + soNhap(x.m) + '%', 'l b')}${td(dong(x.gia))}${td(dong(x.lai), am(x.lai))}${td(pt2(x.pt), 'b ' + mau(x.pt))}</tr>`), '', 460) : '');
+    O('tang', bTang(r.tang));
+  }
+  if (t === 'nc') {
+    const r = tinhNangCao(s);
+    document.querySelectorAll('[data-a=thngay]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.v === s.ngay));
+    O('nh', `Phí ngân hàng = ${pt2(s.lai)}/năm × ${soVN(s.ngay)} ngày / 365 × ${pt2(s.vay)} vốn vay = <b>${pt2(r.nh)}</b> giá dự thầu${co ? ' (' + dong(r.muc[0].tien) + ' đ)' : ''}`);
+    if (co) {
+      O('kpi', `<div class="kpis bon">${K('Lợi nhuận cuối cùng', r.ln, pt2(r.lnPt) + ' trên giá net', 'to')}${K('Tổng chi phí thực hiện', r.tong, pt2(r.tongPt) + ' giá dự thầu')}${K('Lãi so với giá net', r.lai, dau(r.pt) + ', chưa trừ chi phí', r.lai < 0 ? 'xau' : '')}${s.dt ? K(r.giamDt < 0 ? 'Vượt giá dự toán' : 'Giảm so với dự toán', Math.abs(r.giamDt), pt2(Math.abs(r.giamDtPt)), r.giamDt < 0 ? 'xau' : '') : kpi('Giảm so với dự toán', '-', 'Chưa nhập giá dự toán')}</div>`);
+      O('cp', bangHtml([['Khoản mục', 'l'], ['% giá dự thầu'], ['Số tiền']], r.muc.map((p) => `<tr>${td(h(p.ten), 'l b w')}${td(pt2(p.kieu === '%' ? p.gt : chia(p.tien, s.gia) * 100))}${td(dong(p.tien))}</tr>`), `<th scope="row" class="l">Tổng cộng</th>${td(pt2(r.tongPt))}${td(dong(r.tong))}`, 380));
+      O('dat', s.dt ? `Giá thầu cần đặt: <b>${dong(r.dat)} đ</b><br>So với giá net: <b class="${mau(r.datPt)}">${dau(r.datPt)}</b><br>Lợi nhuận cuối, đã trừ chi phí: <b class="${mau(r.datLn)}">${dong(r.datLn)} đ</b>` : 'Nhập giá dự toán gói thầu để tính.');
+      O('tang', bTang(r.tang));
+      O('bien', bangHtml([['Biến động', 'l'], ['Giá dự thầu'], ...(s.dt ? [['Giảm so với dự toán']] : []), ['Chi phí thực hiện'], ['Lợi nhuận thực'], ['LN / giá net']], r.hang.map((x) => `<tr${Math.abs(x.m) < 1e-9 ? ' class="moc"' : ''}>${td((x.m > 0 ? '+' : '') + soNhap(x.m) + '%', 'l b')}${td(dong(x.gia))}${s.dt ? td(pt2(x.soDt), am(x.soDt)) : ''}${td(dong(x.cp))}${td(dong(x.ln), 'b ' + am(x.ln))}${td(pt2(x.pt), 'b ' + mau(x.pt))}</tr>`), '', 640));
+    }
+  }
+  if (t === 'dg' && co) {
+    const r = tinhDonGian(s), d = (a, v, c = '') => `<div class="dl"><span>${a}</span><b class="${c}">${v}</b></div>`;
+    O('kpi', `<div class="kpis">${K('Lợi nhuận cuối cùng', r.ln, pt2(r.pt) + ' trên giá net', 'to')}${K('Giá bán sau giảm giá', r.sau, 'Đã giảm ' + dong(r.giam) + ' đ')}${K('Tổng chi phí', r.phi + r.them)}</div>`);
+    O('ct', d('Giá bán ban đầu', dong(s.gia)) + d('Trừ: giảm giá ' + pt2(s.giam), dong(-r.giam)) + d('Giá bán sau giảm giá', dong(r.sau)) + d('Trừ: giá net', dong(-s.net)) + d('Lãi trước chi phí', dong(r.lai), am(r.lai)) + d('Trừ: chi phí khác ' + pt2(s.phi), dong(-r.phi)) + r.muc.map((p) => d('Trừ: ' + h(p.ten) + (p.kieu === '%' ? ' ' + pt2(p.gt) : ''), dong(-p.tien))).join('') + d('<b>Lợi nhuận cuối cùng</b>', dong(r.ln), mau(r.ln)) + d('Trên giá net', pt2(r.pt), mau(r.pt)));
+  }
+}
+function nhapThau(i) {
+  const [o, k] = layO(i.dataset.th), kt = i.dataset.kt;
+  if (kt === 'p') { const v = docSo(i.value, true), sai = Number.isNaN(v) || v < 0; i.toggleAttribute('aria-invalid', false); if (sai) i.setAttribute('aria-invalid', 'true'); o[k] = sai ? 0 : v || 0; } else {
+    if (kt === 't') { goTien(i); o[k] = Math.min(1e15, Math.max(0, Math.round(docSo(i.value) || 0))); } else { i.value = i.value.replace(/\D/g, '').slice(0, 5); o[k] = Math.min(20000, +i.value); }
+  }
+  luuThau(); veThau();
+}
+async function xuatThau() {
+  const wb = new ExcelJS.Workbook(), T = [['bl', 'Bán lẻ'], ['nc', 'Thầu nâng cao'], ['dg', 'Thầu đơn giản']].filter(([k]) => th[k].net > 0 && th[k].gia > 0);
+  if (!T.length) return bao('Chưa có số liệu tính thầu để xuất.');
+  const D = '#,##0', P = '0.00"%"';
+  for (const [k, ten] of T) {
+    const s = th[k], ws = wb.addWorksheet(ten); ws.columns = [{ width: 42 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 22 }, { width: 16 }];
+    const de = (t) => { if (ws.rowCount) ws.addRow([]); ws.addRow([t]).font = { bold: true, size: 13, color: { argb: X_XANH } }; };
+    const hang = (a, f) => { const r = ws.addRow(a); f.forEach((x, i) => { if (x) r.getCell(i + 2).numFmt = x; }); return r; };
+    const dau = (a) => { ws.addRow(a).eachCell((c) => { c.font = { bold: true }; c.alignment = { wrapText: true }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: X_NHAT } }; }); };
+    de(ten + ' (đơn vị: đồng)'); hang(['Giá net', s.net], [D]); hang([k === 'bl' ? 'Giá bán' : 'Giá dự thầu', s.gia], [D]);
+    const tangB = (A) => { de('Nếu giá net tăng thêm'); dau(['Mức tăng (%)', 'Giá net mới', 'Lãi còn lại', 'LN / giá net (%)']); A.forEach((x) => hang([x.m, x.net, x.lai, x.pt], [D, D, P])); };
+    const quy = (q) => { de('Quy đổi giảm giá và lợi nhuận'); hang(['Hệ số giá / giá net', q.he], ['0.00']); hang(['Nếu giảm giá', s.thuGiam], [P]); hang(['LN / giá net còn', q.con], [P]); hang(['Muốn LN / giá net còn', s.muon], [P]); hang(['Được giảm tối đa (âm là phải tăng)', q.duoc], [P]); };
+    if (k === 'bl') { const r = tinhBanLe(s); hang(['Lãi', r.lai], [D]); hang(['LN / giá net', r.pt], [P]); de('Nếu giảm giá bán'); dau(['Mức giảm (%)', 'Giá bán mới', 'Lãi còn lại', 'LN / giá net (%)']); r.giam.forEach((x) => hang([x.m, x.gia, x.lai, x.pt], [D, D, P])); tangB(r.tang); quy(r); de('Mức lợi nhuận mong muốn'); hang(['Mục tiêu trên giá net', s.mucTieu], [P]); hang(['Giá bán cần đặt', r.can], [D]); hang(['Chênh so với giá bán hiện tại', r.lech, r.lechPt], [D, P]); }
+    if (k === 'nc') {
+      const r = tinhNangCao(s); if (s.dt) { hang(['Giá dự toán gói thầu', s.dt], [D]); hang(['Giảm so với dự toán', r.giamDt, r.giamDtPt], [D, P]); } hang(['Lãi so với giá net', r.lai, r.pt], [D, P]); hang(['Lợi nhuận cuối cùng', r.ln, r.lnPt], [D, P]).font = { bold: true };
+      de('Chi phí thực hiện'); hang(['Lãi vay một năm', s.lai], [P]); hang(['Số ngày thi công', s.ngay], ['0']); hang(['Tỉ lệ vốn vay', s.vay], [P]); dau(['Khoản mục', '% giá dự thầu', 'Số tiền']); r.muc.forEach((p) => hang([p.ten, chia(p.tien, s.gia) * 100, p.tien], [P, D])); hang(['Tổng cộng', r.tongPt, r.tong], [P, D]).font = { bold: true };
+      if (s.dt) { de('Tính ngược từ giá dự toán'); hang(['Giảm so với dự toán', s.mucGiam], [P]); hang(['Giá thầu cần đặt', r.dat], [D]); hang(['So với giá net', r.datPt], [P]); hang(['Lợi nhuận cuối', r.datLn], [D]); }
+      quy(r); tangB(r.tang); de('Bảng biên độ giá'); dau(['Biến động (%)', 'Giá dự thầu', 'Chi phí thực hiện', 'Lợi nhuận thực', 'LN / giá net (%)', ...(s.dt ? ['Giảm so với dự toán (%)'] : [])]); r.hang.forEach((x) => hang([x.m, x.gia, x.cp, x.ln, x.pt, ...(s.dt ? [x.soDt] : [])], [D, D, D, P, P]));
+    }
+    if (k === 'dg') { const r = tinhDonGian(s); hang(['Giảm giá', r.giam, s.giam], [D, P]); hang(['Giá bán sau giảm giá', r.sau], [D]); hang(['Lãi trước chi phí', r.lai], [D]); hang(['Chi phí khác', r.phi, s.phi], [D, P]); r.muc.forEach((p) => hang([p.ten, p.tien], [D])); hang(['Lợi nhuận cuối cùng', r.ln, r.pt], [D, P]).font = { bold: true }; }
+  }
+  if (await luuFile(new Blob([await wb.xlsx.writeBuffer()], { type: XL }), 'Tinh-gia-thau-' + tenNgay() + '.xlsx')) bao('Đã xuất bảng tính thầu ra Excel.');
+}
+const HD_THAU = {
+  thtab(b) { th.tab = b.dataset.v; luuThau(); veGiu(); }, thngay(b) { th.nc.ngay = +b.dataset.v; luuThau(); veGiu(); },
+  thkieu(b) { const [o, k] = layO(b.dataset.v), p = o[k], m = b.dataset.k; if (p.kieu === m) return; const s = th[th.tab], gia = th.tab === 'dg' ? tinhDonGian(s).sau : s.gia; p.gt = gia > 0 ? (m === 'd' ? Math.round(gia * p.gt / 100) : Math.round(p.gt / gia * 1e6) / 1e4) : 0; p.kieu = m; luuThau(); veGiu(); },
+  thbomuc(b) { const [o, k] = layO(b.dataset.v); o[k] = o[k].filter((v) => v !== +b.dataset.k); luuThau(); veGiu(); },
+  thbophi(b) { th[b.dataset.v].them.splice(+b.dataset.k, 1); luuThau(); veGiu(); },
+  thvidu() { const f = () => { Object.assign(th[th.tab], th.tab === 'bl' ? { net: 25e6, gia: 50e6 } : { net: 14e8, gia: 16e8 }, th.tab === 'nc' ? { dt: 2e9 } : {}); luuThau(); dongHop(); veGiu(); }; if (th[th.tab].net || th[th.tab].gia) hop(`<h2>Thay số đang nhập bằng số ví dụ?</h2><div class="hang">${NUT_HUY}<button type="button" class="nut chinh" data-h="ok">Điền số ví dụ</button></div>`, f); else f(); },
+  thxoa() { hop(`<h2>Xóa trắng bảng tính này?</h2><p>Các ô tiền về trống, các tỉ lệ % về mặc định. Số liệu dự án không bị ảnh hưởng.</p><div class="hang">${NUT_HUY}<button type="button" class="nut xoa" data-h="ok">Xóa trắng</button></div>`, () => { th[th.tab] = thauTrong()[th.tab]; luuThau(); dongHop(); veGiu(); }); },
+};
+function guiThau(f) {
+  const v = f.dataset.v, i = f.querySelector('input');
+  if (f.dataset.f === 'thmuc') { const n = docSo(i.value, true), [o, k] = layO(v); if (!(n > 0) || n >= (k === 'giam' ? 100 : 1000)) return bao('Mức phải là số lớn hơn 0' + (k === 'giam' ? ' và nhỏ hơn 100.' : '.')); if (o[k].includes(n)) return bao('Mức ' + soNhap(n) + '% đã có rồi.'); o[k].push(n); } else { const t = sach(i.value); if (!t) return i.focus(); th[v].them.push({ ten: t, kieu: '%', gt: 0 }); }
+  luuThau(); veGiu(); if (f.dataset.f === 'thphi') { const o = $(`[data-th="${v}.them.${th[v].them.length - 1}.gt"]`); o.focus(); o.select(); } else $(`form[data-v="${v}"] input`)?.focus();
+}
+/* thanh kéo chia hai bên, dùng chuột, cảm ứng hoặc phím mũi tên */
+function datKeo(v, luuLai) { th.keo = Math.min(65, Math.max(25, v)); const c = $('.chia'); if (c) { c.style.setProperty('--trai', th.keo + '%'); $('.keo').setAttribute('aria-valuenow', Math.round(th.keo)); } if (luuLai) luuThau(); }
+document.addEventListener('pointerdown', (e) => {
+  const k = e.target.closest?.('.keo'); if (!k) return; e.preventDefault(); k.setPointerCapture(e.pointerId); k.classList.add('dang');
+  const di = (x) => { const r = k.parentElement.getBoundingClientRect(); datKeo((x.clientX - r.left) / r.width * 100); }, thoi = () => { k.classList.remove('dang'); k.removeEventListener('pointermove', di); luuThau(); };
+  k.addEventListener('pointermove', di); k.addEventListener('pointerup', thoi, { once: true }); k.addEventListener('pointercancel', thoi, { once: true });
+});
+document.addEventListener('dblclick', (e) => { if (e.target.closest?.('.keo')) datKeo(38, true); });
+document.addEventListener('keydown', (e) => { if (!e.target.classList?.contains('keo')) return; const b = { ArrowLeft: -2, ArrowRight: 2 }[e.key]; if (b) { e.preventDefault(); datKeo(th.keo + b, true); } });
+
 /* ===== Giao diện ===== */
 const KHO = 'loi-nhuan-du-an:v1', KHO_NHAP = 'loi-nhuan-du-an:nhap';
 const h = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const $ = (q, g = document) => g.querySelector(q);
-const MAN = [['tong', 'Tổng quan'], ['chitiet', 'Chi tiết'], ['congno', 'Công nợ'], ['ruiro', 'Rủi ro'], ['nhap', 'Nhập liệu']];
+const MAN = [['tong', 'Tổng quan'], ['chitiet', 'Chi tiết'], ['congno', 'Công nợ'], ['ruiro', 'Rủi ro'], ['nhap', 'Nhập liệu'], ['thau', 'Thầu EPC']];
 let db = duLieuTrong(), man = 'tong', chon = null, nhap = null, nhapLoi = {}, hoan = null, henBao = 0, khoOk = true;
 const loc = { tt: '', nam: '', loai: '' }, ui = { du: false, chiQh: true, x: '200', d: '8', n: '200', tro: null };
 
@@ -1102,6 +1319,8 @@ const opt = (v, t, c) => `<option value="${h(v)}"${v === c ? ' selected' : ''}>$
 const kpi = (a, b, c, k = '') => `<div class="kpi ${k}"><span>${a}</span><strong>${b}</strong><small>${c}</small></div>`;
 const bangHtml = (cot, dong, tong, rong) => `<div class="bang" tabindex="0" role="region" aria-label="Bảng số liệu, cuộn ngang được"><table style="min-width:${rong}px"><thead><tr>${cot.map(([t, c]) => `<th scope="col" class="${c || ''}">${t}</th>`).join('')}</tr></thead><tbody>${dong.join('')}</tbody>${tong ? `<tfoot><tr>${tong}</tr></tfoot>` : ''}</table></div>`;
 const td = (v, c = '') => `<td class="${c}">${v}</td>`, ten = (r) => `<th scope="row" class="l">${h(r.ten)}</th>`;
+/* đủ chỗ cho số dài nhất, để số không đè lên cột bên cạnh */
+const rongSo = (A) => Math.max(...A.map((x) => x.length)) * 9.6 + 'px';
 const am = (v) => v < 0 ? 'do' : '';
 
 function boLoc(L) {
@@ -1154,7 +1373,7 @@ function vChiTiet(A) {
   const them = [['Khách hàng', r.khach], ['Phân loại', r.loai], ['Trạng thái', r.tt], ['Năm', r.nam], ...db.truong.map((t) => [t, r.them[t]]), ['Ghi chú', r.ghiChu]].filter((x) => x[1]);
   return `<div class="hang giua"><div><h1>Chi tiết dự án</h1><p class="mu">Diễn giải từng khoản thu, chi phí và thuế</p></div><div class="hang"><label class="d">Dự án<select id="cda" data-cda>${A.map((x) => opt(x.id, x.ten, r.id)).join('')}</select></label><button type="button" class="nut" data-a="sua" data-id="${r.id}">Sửa dự án</button></div></div>
   <section class="the"><h2>${h(r.ten)}</h2><p style="margin-top:4px">${them.map(([a, b]) => `<span style="margin-right:20px"><span class="mu">${h(a)}:</span> <b>${h(b)}</b></span>`).join(' ')}</p></section>
-  <section class="the"><h2>Từ giá hợp đồng đến lãi sau thuế</h2><p class="mu">Mỗi dòng ghi rõ cách tính. Đơn vị: triệu đồng, cột % so với giá HĐ trước VAT</p>${S.map(([a, v, x, g, m, k]) => { const t = Math.max(0, x), len = Math.min(Math.abs(v), M - t); return `<div class="buoc ${k ? 'k' : ''}"><div><b>${a}</b><div class="mu">${h(g)}</div></div><div class="o">${Math.abs(v) > 1e-9 ? `<i style="left:${t / M * 98}%;width:${Math.max(0, len) / M * 98}%;background:${k && v < 0 ? '#c93434' : m}"></i>` : ''}</div><span class="t ${k ? am(v) : ''}">${trieu(v)}</span><span class="p">${phanTram(r.hd ? v / r.hd : 0)}</span></div>`; }).join('')}</section>
+  <section class="the"><h2>Từ giá hợp đồng đến lãi sau thuế</h2><p class="mu">Mỗi dòng ghi rõ cách tính. Đơn vị: triệu đồng, cột % so với giá HĐ trước VAT</p><div style="--so:${Math.max(...S.map((x) => trieu(x[1]).length)) * 11}px">${S.map(([a, v, x, g, m, k]) => { const t = Math.max(0, x), len = Math.min(Math.abs(v), M - t); return `<div class="buoc ${k ? 'k' : ''}"><div><b>${a}</b><div class="mu">${h(g)}</div></div><div class="o">${Math.abs(v) > 1e-9 ? `<i style="left:${t / M * 98}%;width:${Math.max(0, len) / M * 98}%;background:${k && v < 0 ? '#c93434' : m}"></i>` : ''}</div><span class="t ${k ? am(v) : ''}">${trieu(v)}</span><span class="p">${phanTram(r.hd ? v / r.hd : 0)}</span></div>`; }).join('')}</div></section>
   <div class="doi"><section class="the"><h2 style="margin-bottom:12px">Giá vốn gồm những gì</h2>${ct('von')}</section><section class="the"><h2 style="margin-bottom:12px">Chi phí khác gồm những gì</h2>${ct('khac')}</section></div>
   <section class="the">${theTron(r)}</section>`;
 }
@@ -1165,7 +1384,7 @@ function vCongNo(A) {
   if (!L.length) return dau + locTrong;
   const G = tuoiNo(L), mx = Math.max(1, ...G.map((g) => g.v));
   return dau + `<section class="kpis le">${kpi('Còn phải thu', tien(T.con), 'Gồm VAT, đã trừ tiền cọc', 'to')}${kpi('Chưa đến hạn', tien(Math.max(0, T.con - T.quaHan)), 'Theo dõi, chưa cần đòi')}${kpi('Đã quá hạn', tien(T.quaHan), (T.con ? phanTram(T.quaHan / T.con, 0) : '0%') + ' số còn phải thu', T.quaHan ? 'xau' : '')}${kpi('Đã thiệt đến hôm nay', tien(T.matRoi), 'Ước tính tiền lãi vay do thu trễ', T.matRoi ? 'xau' : '')}</section>
-  <section class="the"><h2>Nợ đang trễ bao lâu</h2><p class="mu">Càng xuống dưới càng khó đòi. Đơn vị: triệu đồng</p><div class="tuoi">${G.map((g) => `<div><b>${g.ten}</b><i style="width:${g.v / mx * 100}%;background:${g.mau}"></i><span class="so" style="text-align:right">${trieu(g.v)}</span></div>`).join('')}</div></section>
+  <section class="the"><h2>Nợ đang trễ bao lâu</h2><p class="mu">Càng xuống dưới càng khó đòi. Đơn vị: triệu đồng</p><div class="tuoi" style="--so:${rongSo(G.map((g) => trieu(g.v)))}">${G.map((g) => `<div><b>${g.ten}</b><i style="width:${g.v / mx * 100}%;background:${g.mau}"></i><span class="so" style="text-align:right">${trieu(g.v)}</span></div>`).join('')}</div></section>
   <section class="the"><div class="hang giua" style="margin-bottom:14px"><div style="flex:1 1 420px"><h2>Thiệt hại nếu tiếp tục chưa thu được</h2><p class="mu">Số còn phải thu × lãi vay của dự án × số ngày / 365. Đơn vị: triệu đồng. Đây là ước tính, không trừ vào lợi nhuận</p></div><label class="d">Số ngày tự nhập<input id="ix" data-ui="x" inputmode="numeric" value="${h(ui.x)}">ngày</label></div><div id="bth">${bThiet(L)}</div></section>
   <section class="the"><div class="hang giua" style="margin-bottom:14px"><div><h2>Sổ công nợ theo từng đợt</h2><p class="mu">Khách trả tiền thì bấm "Tiền về". Đơn vị: triệu đồng, gồm VAT</p></div><button type="button" class="nut" data-a="chiqh" aria-pressed="${!ui.chiQh}">${ui.chiQh ? 'Hiện cả khoản chưa đến hạn' : 'Chỉ hiện khoản quá hạn'}</button></div>${bSo(L)}</section>`;
 }
@@ -1191,9 +1410,15 @@ function veRuiRo() {
   const L = locDs(tatCa()), d = soUi('d', 100), n = soUi('n', 20000), T = tongHop(L), S = (v) => cong(L, (r) => laiThem(r, v)), a = S(d), b = cong(L, (r) => thietHai(r, n, d)), tl = (v) => T.ln > 0 ? phanTram(v / T.ln) : 'đang lỗ', dd = soNhap(d);
   if (!$('#kqrr')) return;
   $('#kqrr').innerHTML = `Tổng lợi nhuận trước thuế còn lại<b>${tien(T.ln - a - b)}</b>Giảm ${tien(a + b)}${T.ln > 0 ? ', tức ' + tl(a + b) + ' so với hiện tại' : ''} (${tien(T.ln)})<div class="hang"><span>Do lãi vay tăng: <strong>${tien(a)}</strong></span><span>Do khách trả chậm: <strong>${tien(b)}</strong></span></div>`;
-  const cot = [0, 2, 3, 5, ...([0, 2, 3, 5].includes(d) ? [] : [d])], mx = Math.max(1, Math.abs(T.ln), Math.abs(T.ln - S(d)), Math.abs(T.ln - S(5))), R = [...L].sort((p, q) => laiThem(q, 1) - laiThem(p, 1));
-  $('#brr').innerHTML = `<section class="the"><h2>Lãi vay tăng thì tổng lợi nhuận còn bao nhiêu</h2><p class="mu">Chưa tính khách trả chậm. Đơn vị: triệu đồng</p><div class="tuoi r">${cot.map((v) => { const c = T.ln - S(v); return `<div><b>${v ? 'Tăng ' + soNhap(v) + '%' : 'Hiện tại'}</b><i style="width:${Math.abs(c) / mx * 100}%;background:${c < 0 ? '#c93434' : v ? '#6fbf82' : '#00701a'}"></i><span class="so" style="text-align:right">${trieu(c)}</span><em>${v ? '-' + trieu(S(v)) + (T.ln > 0 ? ' (' + tl(S(v)) + ')' : '') : ''}</em></div>`; }).join('')}</div></section>
-  <section class="the"><h2>Dự án nào chịu ảnh hưởng nhiều nhất</h2><p class="mu">Số lợi nhuận giảm khi lãi vay tăng, xếp từ nhiều đến ít. Đơn vị: triệu đồng</p>${bangHtml([['Dự án', 'l ten'], ['Vốn vay'], ['Số ngày vay'], ['Lãi vay hiện tại'], ['Lợi nhuận hiện tại'], ['Tăng 2%'], ['Tăng 3%'], ['Tăng 5%'], ['Tăng ' + dd + '%'], ['Lợi nhuận còn lại ở ' + dd + '%'], ['Giảm']], R.map((r) => `<tr>${ten(r)}${td(trieu(r.vonVay))}${td(r.ngay ?? 0)}${td(soNhap(r.lai) + '%')}${td(trieu(r.ln), am(r.ln))}${[2, 3, 5].map((v) => td(trieu(laiThem(r, v)))).join('')}${td(trieu(laiThem(r, d)), 'b do')}${td(trieu(r.ln - laiThem(r, d)), 'b ' + am(r.ln - laiThem(r, d)))}${td(r.ln > 0 ? phanTram(laiThem(r, d) / r.ln) : 'Đang lỗ')}</tr>`), `<th scope="row" class="l">Tổng cộng</th>${td(trieu(T.vonVay))}<td></td><td></td>${td(trieu(T.ln))}${[2, 3, 5, d].map((v) => td(trieu(S(v)))).join('')}${td(trieu(T.ln - a))}${td(T.ln > 0 ? phanTram(a / T.ln) : 'Đang lỗ')}`, 1120)}</section>`;
+  const muc = [0, 2, 3, 5], cot = [...new Set([...muc, d])].sort((p, q) => p - q), ng = [...new Set([0, 30, 60, 90, 120, n])].sort((p, q) => p - q), H = (v, l = 0) => cong(L, (r) => thietHai(r, v, l)), con = T.ln > 0;
+  const thanh = (A, ten, mat) => { const V = A.map((v) => [v, mat(v)]), mx = Math.max(1, ...V.map((x) => Math.abs(T.ln - x[1]))), em = (x) => x[1] > 0 ? '-' + trieu(x[1]) + (con ? ' (' + tl(x[1]) + ')' : '') : x[0] ? 'Không đổi' : ''; return `<div class="tuoi r" style="--so:${rongSo(V.map((x) => trieu(T.ln - x[1])))};--mat:${rongSo(V.map(em))}">${V.map((x) => { const c = T.ln - x[1]; return `<div><b>${ten(x[0])}</b><i style="width:${Math.abs(c) / mx * 100}%;background:${c < 0 ? '#c93434' : x[0] ? '#6fbf82' : '#00701a'}"></i><span class="so" style="text-align:right">${trieu(c)}</span><em>${em(x)}</em></div>`; }).join('')}</div>`; };
+  const thieu = L.filter((r) => r.con > 0.0005 && !r.lai).length, nen = (v) => !con ? '#fbe0de' : v / T.ln >= 1 ? '#f3b8b3' : v / T.ln >= 0.2 ? '#fbe0de' : v / T.ln >= 0.1 ? '#ffe9c2' : v / T.ln >= 0.03 ? '#fff6e0' : '#e3f2e6';
+  const o = (l, v) => { const m = S(l) + H(v, l), c = T.ln - m; return `<td style="background:${nen(m)}"><b class="${am(c)}">${trieu(c)}</b><small>${m > 0 ? con ? '-' + tl(m) : '-' + trieu(m) : 'Hiện tại'}</small></td>`; };
+  const ca = (r) => laiThem(r, d) + thietHai(r, n, d), R = [...L].sort((p, q) => ca(q) - ca(p) || laiThem(q, 1) - laiThem(p, 1));
+  $('#brr').innerHTML = `<section class="the"><h2>Lãi vay tăng thì tổng lợi nhuận còn bao nhiêu</h2><p class="mu">Chưa tính khách trả chậm. Mỗi điểm % tăng thêm làm mất ${tien(S(1))}. Đơn vị: triệu đồng</p>${thanh(cot, (v) => v ? 'Tăng ' + soNhap(v) + '%' : 'Hiện tại', S)}</section>
+  <section class="the"><h2>Khách trả chậm thì tổng lợi nhuận còn bao nhiêu</h2><p class="mu">Giữ nguyên lãi vay hiện tại. ${T.con > 0.0005 ? 'Còn phải thu ' + tien(T.con) + ', mỗi ngày chậm mất ' + tien(H(1)) + '.' : 'Không còn khoản phải thu nên chậm ngày không ảnh hưởng.'} Đơn vị: triệu đồng</p>${thanh(ng, (v) => v ? soVN(v) + ' ngày' : 'Đúng hạn', (v) => H(v))}${thieu ? `<p class="do" style="margin-top:12px">Có ${thieu} dự án còn phải thu nhưng chưa nhập lãi vay, nên thiệt hại của các dự án đó đang tính bằng 0.</p>` : ''}</section>
+  <section class="the"><h2>Độ nhạy khi cả hai cùng xảy ra</h2><p class="mu">Tổng lợi nhuận còn lại, dòng dưới là % bị mất. Màu càng đậm mất càng nhiều. Đơn vị: triệu đồng</p><div class="bang nhay" tabindex="0" role="region" aria-label="Bảng độ nhạy, cuộn ngang được"><table style="min-width:${120 + cot.length * Math.max(96, parseFloat(rongSo([trieu(T.ln)])) + 24)}px"><thead><tr><th scope="col" class="l ten">Khách trả chậm</th>${cot.map((v) => `<th scope="col">${v ? 'Lãi vay +' + soNhap(v) + '%' : 'Lãi vay như nay'}</th>`).join('')}</tr></thead><tbody>${ng.map((v) => `<tr><th scope="row" class="l" style="min-width:110px">${v ? soVN(v) + ' ngày' : 'Đúng hạn'}</th>${cot.map((l) => o(l, v)).join('')}</tr>`).join('')}</tbody></table></div></section>
+  <section class="the"><h2>Dự án nào chịu ảnh hưởng nhiều nhất</h2><p class="mu">Số lợi nhuận bị mất của từng dự án, xếp từ nhiều đến ít. Đơn vị: triệu đồng</p>${bangHtml([['Dự án', 'l ten'], ['Vốn vay'], ['Số ngày vay'], ['Lãi vay hiện tại'], ['Còn phải thu'], ['Lợi nhuận hiện tại'], ...cot.filter((v) => v).map((v) => ['Lãi vay tăng ' + soNhap(v) + '%']), ['Khách chậm ' + soVN(n) + ' ngày'], ['Còn lại nếu tăng ' + dd + '% và chậm ' + soVN(n) + ' ngày'], ['Giảm']], R.map((r) => `<tr>${ten(r)}${td(trieu(r.vonVay))}${td(r.ngay ?? 0)}${td(soNhap(r.lai) + '%')}${td(trieu(r.con))}${td(trieu(r.ln), am(r.ln))}${cot.filter((v) => v).map((v) => td(trieu(laiThem(r, v)))).join('')}${td(trieu(thietHai(r, n, d)))}${td(trieu(r.ln - ca(r)), 'b ' + am(r.ln - ca(r)))}${td(r.ln > 0 ? phanTram(ca(r) / r.ln) : 'Đang lỗ', 'do')}</tr>`), `<th scope="row" class="l">Tổng cộng</th>${td(trieu(T.vonVay))}<td></td><td></td>${td(trieu(T.con))}${td(trieu(T.ln))}${cot.filter((v) => v).map((v) => td(trieu(S(v)))).join('')}${td(trieu(b))}${td(trieu(T.ln - a - b))}${td(con ? phanTram((a + b) / T.ln) : 'Đang lỗ')}`, 1240)}</section>`;
 }
 
 /* ---- Nhập liệu ---- */
@@ -1208,31 +1433,39 @@ function vNhap(A) {
   <section class="the"><h2>Trường thêm</h2><p class="mu" style="margin-bottom:0">Tự đặt thêm ô nhập cho dự án, ví dụ Số hợp đồng</p>${chip('truong', db.truong, 'xoatruong')}<form data-f="truong" style="flex-direction:row;gap:10px"><input id="ftruong" aria-label="Tên trường mới" placeholder="Ví dụ: Số hợp đồng" maxlength="60"><button class="nut">Thêm</button></form></section>
   <section class="the"><h2>Thuế suất</h2><p class="mu">Áp dụng khi tính và khi thêm dự án mới</p><form data-f="thue" style="flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:12px"><label class="o" style="width:130px">Thuế TNDN (%)<input id="fthue" inputmode="decimal" value="${soNhap(db.thue)}"></label><label class="o" style="width:130px">VAT mặc định (%)<input id="fvat" inputmode="decimal" value="${soNhap(db.vat)}"></label><button class="nut">Lưu</button></form></section></div>`;
 }
+/* Người dùng nhập tiền bằng đồng, bên trong lưu bằng triệu đồng */
+const soTien = (v) => typeof v === 'number' && Number.isFinite(v) ? soVN(Math.round(v * 1e6)) : '', docTien = (v) => { const n = docSo(v); return n ? Math.round(n) / 1e6 : n; };
+const docChu = (v) => v >= 1 ? '= ' + tien(v) : '';
+/* tự chấm hàng nghìn khi gõ, giữ nguyên chỗ con trỏ, và đọc số bằng triệu hoặc tỷ ở dưới ô */
+function goTien(i) {
+  if (!/[^\d.\s]/.test(i.value)) { const sau = i.value.slice(i.selectionStart).replace(/\D/g, '').length, s = i.value.replace(/\D/g, '').slice(0, 15); i.value = s ? soVN(+s) : ''; let p = i.value.length; for (let c = 0; p > 0 && c < sau; p--) if (/\d/.test(i.value[p - 1])) c++; if (i.value[p - 1] === '.') p--; i.setSelectionRange(p, p); }
+  const d = i.parentElement.querySelector('.doc'); if (d) d.textContent = docChu(docTien(i.value));
+}
 const SAO = '<i class="sao" aria-hidden="true">*</i>';
-function oSo(k, t, u, pt, bat, ro) { return `<label class="o" for="f-${k}"><span>${t} ${bat ? SAO : ''} <i>(${u})</i></span><input id="f-${k}" data-k="${k}" data-so="${pt ? 'p' : 't'}" inputmode="decimal" autocomplete="off" value="${soNhap(nhap.p[k])}"${ro ? ' readonly title="Tự cộng từ các khoản bên dưới"' : ''}${bat ? ' aria-required="true"' : ''}><span class="e" id="e-${k}"></span></label>`; }
+function oSo(k, t, u, pt, bat, ro) { const la = u === 'triệu đồng'; if (la) u = 'đồng'; return `<label class="o ${la ? 'tg' : ''}" for="f-${k}"><span>${t} ${bat ? SAO : ''} <i>(${u})</i></span><input id="f-${k}" data-k="${k}" data-so="${pt ? 'p' : la ? 'd' : 't'}" inputmode="decimal" autocomplete="off" value="${la ? soTien(nhap.p[k]) : soNhap(nhap.p[k])}"${ro ? ' readonly title="Tự cộng từ các khoản bên dưới"' : ''}${bat ? ' aria-required="true"' : ''}>${la ? `<small class="doc">${docChu(nhap.p[k])}</small>` : ''}<span class="e" id="e-${k}"></span></label>`; }
 function oChu(k, t, bat, cls = '', v = nhap.p[k]) { return `<label class="o ${cls}" for="f-${k}"><span>${t} ${bat ? SAO : ''}</span><input id="f-${k}" data-k="${k}" autocomplete="off" maxlength="200" value="${h(v)}"${bat ? ' aria-required="true"' : ''}><span class="e" id="e-${k}"></span></label>`; }
 function vForm() {
   const p = nhap.p, nh = (t, b) => `<fieldset><legend>${t}</legend><div class="luoi">${b}</div></fieldset>`, co = (n) => p.ct.some((c) => c.nhom === n);
-  return `<div class="hang giua"><div><h1>${nhap.moi ? 'Thêm dự án' : 'Sửa dự án'}</h1><p class="mu">Ô có dấu ${SAO} bắt buộc nhập. Đơn vị tiền: triệu đồng, ví dụ 24,5 tỷ thì nhập 24.500</p></div><button type="button" class="nut" data-a="huy">Đóng, không lưu</button></div>
+  return `<div class="hang giua"><div><h1>${nhap.moi ? 'Thêm dự án' : 'Sửa dự án'}</h1><p class="mu">Ô có dấu ${SAO} bắt buộc nhập. Nhập tiền đủ số bằng đồng, ví dụ 24,5 tỷ thì gõ 24500000000. Dấu chấm tự thêm</p></div><button type="button" class="nut" data-a="huy">Đóng, không lưu</button></div>
   <div class="doi" style="align-items:flex-start"><section class="the" style="flex:999 1 560px"><form data-f="duan" novalidate>
   ${nh('Thông tin dự án', oChu('ten', 'Tên dự án', 1, 'full') + `<label class="o" for="f-loai"><span>Phân loại ${SAO}</span><select id="f-loai" data-k="loai" aria-required="true">${opt('', 'Chọn phân loại', p.loai)}${db.phanLoai.map((x) => opt(x, x, p.loai)).join('')}</select><span class="e" id="e-loai"></span></label>` + oChu('khach', 'Khách hàng') + `<label class="o" for="f-tt"><span>Trạng thái</span><select id="f-tt" data-k="tt">${TRANG_THAI.map((x) => opt(x, x, p.tt)).join('')}</select></label>` + `<label class="o" for="f-nam"><span>Năm</span><input id="f-nam" data-k="nam" data-so="n" inputmode="numeric" value="${p.nam ?? ''}"><span class="e" id="e-nam"></span></label>`)}
   ${nh('Hợp đồng và giá vốn', oSo('hd', 'Giá HĐ trước VAT', 'triệu đồng', 0, 1) + oSo('vat', 'VAT', '%', 1) + oSo('von', 'Giá vốn trước VAT', 'triệu đồng', 0, 1, co('von')))}
   ${nh('Vay vốn', oSo('vay', 'Tỉ lệ vay của vốn', '%', 1) + oSo('lai', 'Lãi vay', '%/năm', 1) + oSo('ngay', 'Số ngày vay', 'ngày'))}
   ${nh('Tiền cọc và chi phí khác', oSo('coc', 'Tiền cọc đã nhận', 'triệu đồng') + oSo('laiCoc', '% cho vay cọc', '%/năm', 1) + oSo('ngayCoc', 'Số ngày cho vay cọc', 'ngày') + oSo('khac', 'Chi phí khác', 'triệu đồng', 0, 0, co('khac')))}
   ${dsCt('von', 'Tách giá vốn thành từng khoản', 'Không bắt buộc. Có khoản nào thì giá vốn tự cộng.')}${dsCt('khac', 'Tách chi phí khác thành từng khoản', 'Không bắt buộc. Có khoản nào thì chi phí khác tự cộng.')}
-  <div><h3>Các đợt khách phải trả</h3><p class="mu">Số tiền gồm VAT. Tiền cọc đã tính ở trên, không nhập lại.</p><div class="dongs">${p.dot.map((d, i) => `<div class="dt" data-i="${i}"><label>Đợt<input data-d="ten" value="${h(d.ten)}" maxlength="100"></label><label>Ngày đến hạn<input type="date" data-d="han" value="${h(d.han || '')}"></label><label>Phải thu<input data-d="tien" data-so="t" inputmode="decimal" value="${soNhap(d.tien)}"></label><label>Đã thu<input data-d="thu" data-so="t" inputmode="decimal" value="${soNhap(d.thu)}"></label><label>Người phụ trách<input data-d="pt" value="${h(d.pt)}" maxlength="60"></label><button type="button" class="nut xoa" data-a="bodot" data-v="${i}">Xóa</button></div>`).join('')}</div><div class="hang"><button type="button" class="nut" data-a="themdot">Thêm đợt</button><span id="conlich" class="mu"></span></div><span class="e" id="e-dot"></span></div>
+  <div><h3>Các đợt khách phải trả</h3><p class="mu">Số tiền gồm VAT. Tiền cọc đã tính ở trên, không nhập lại.</p><div class="dongs">${p.dot.map((d, i) => `<div class="dt" data-i="${i}"><label>Đợt<input data-d="ten" value="${h(d.ten)}" maxlength="100"></label><label>Ngày đến hạn<input type="date" data-d="han" value="${h(d.han || '')}"></label><label>Phải thu<input data-d="tien" data-so="d" inputmode="decimal" value="${soTien(d.tien)}"><small class="doc">${docChu(d.tien)}</small></label><label>Đã thu<input data-d="thu" data-so="d" inputmode="decimal" value="${soTien(d.thu)}"><small class="doc">${docChu(d.thu)}</small></label><label>Người phụ trách<input data-d="pt" value="${h(d.pt)}" maxlength="60"></label><button type="button" class="nut xoa" data-a="bodot" data-v="${i}">Xóa</button></div>`).join('')}</div><div class="hang"><button type="button" class="nut" data-a="themdot">Thêm đợt</button><span id="conlich" class="mu"></span></div><span class="e" id="e-dot"></span></div>
   ${db.truong.length ? nh('Trường thêm', db.truong.map((t, i) => `<label class="o" for="ft-${i}"><span>${h(t)}</span><input id="ft-${i}" data-them="${h(t)}" value="${h(p.them[t])}" maxlength="300"></label>`).join('')) : ''}
   <label class="o" for="f-ghiChu"><span>Ghi chú</span><textarea id="f-ghiChu" data-k="ghiChu" rows="2" maxlength="1000">${h(p.ghiChu)}</textarea></label>
   <div><p class="e" id="e-chung" role="alert" style="margin-bottom:10px"></p><div class="hang" style="gap:10px"><button class="nut chinh">Lưu dự án</button><button type="button" class="nut" data-a="huy">Đóng, không lưu</button></div></div></form></section>
   <section class="the bang-kq" id="kqf" aria-label="Kết quả tự tính"></section></div>`;
 }
-const dsCt = (n, t, g) => `<div><h3>${t}</h3><p class="mu">${g}</p><div class="dongs">${nhap.p.ct.map((c, i) => c.nhom !== n ? '' : `<div class="ct" data-c="${i}"><label>Khoản mục<input data-d="ten" value="${h(c.ten)}" maxlength="120"></label><label>Số tiền<input data-d="tien" data-so="t" inputmode="decimal" value="${soNhap(c.tien)}"></label><label>Diễn giải<input data-d="gc" value="${h(c.gc)}" maxlength="300"></label><button type="button" class="nut xoa" data-a="boct" data-v="${i}">Xóa</button></div>`).join('')}</div><button type="button" class="nut" data-a="themct" data-v="${n}">Thêm khoản</button><span class="e" id="e-ct_${n}"></span></div>`;
+const dsCt = (n, t, g) => `<div><h3>${t}</h3><p class="mu">${g}</p><div class="dongs">${nhap.p.ct.map((c, i) => c.nhom !== n ? '' : `<div class="ct" data-c="${i}"><label>Khoản mục<input data-d="ten" value="${h(c.ten)}" maxlength="120"></label><label>Số tiền<input data-d="tien" data-so="d" inputmode="decimal" value="${soTien(c.tien)}"><small class="doc">${docChu(c.tien)}</small></label><label>Diễn giải<input data-d="gc" value="${h(c.gc)}" maxlength="300"></label><button type="button" class="nut xoa" data-a="boct" data-v="${i}">Xóa</button></div>`).join('')}</div><button type="button" class="nut" data-a="themct" data-v="${n}">Thêm khoản</button><span class="e" id="e-ct_${n}"></span></div>`;
 function veKq() {
   if (!nhap || !$('#kqf')) return; const p = nhap.p;
-  for (const [n, k] of [['von', 'von'], ['khac', 'khac']]) { const c = p.ct.filter((x) => x.nhom === n); if (c.length) { p[k] = cong(c, (x) => x.tien); const i = $('#f-' + k); if (i) i.value = soNhap(p[k]); } }
+  for (const [n, k] of [['von', 'von'], ['khac', 'khac']]) { const c = p.ct.filter((x) => x.nhom === n); if (c.length) { p[k] = cong(c, (x) => x.tien); const i = $('#f-' + k); if (i) { i.value = soTien(p[k]); i.nextElementSibling.textContent = docChu(p[k]); } } }
   const r = tinh(p, db.thue, homNay()), d = (a, b, c = '') => `<div class="dl"><span>${a}</span><b class="${c}">${b}</b></div>`;
   $('#kqf').classList.toggle('am', r.ln < 0);
-  $('#kqf').innerHTML = `<div>Lãi sau thuế<b>${trieu(r.rong)}</b>triệu đồng, tự tính lại khi sửa số</div><div>${d('Giá HĐ sau VAT', trieu(r.sauVat))}${d('Lãi vay phải trả', trieu(r.tienLai))}${d('Lãi thu từ tiền cọc', trieu(r.thuCoc))}${d('Tổng lợi nhuận', trieu(r.ln), am(r.ln))}${d('Thuế TNDN (' + soNhap(db.thue) + '%)', trieu(r.thue))}${d('LN / DT', phanTram(r.dt))}${d('LN / vốn', phanTram(r.lv))}${d('Còn phải thu', trieu(r.con))}</div>`;
+  $('#kqf').innerHTML = `<div>Lãi sau thuế<b>${trieu(r.rong)}</b>triệu đồng, tự tính lại khi sửa số</div><div>${d('Giá HĐ trước VAT', tien(r.hd))}${r.hd > 0 && r.hd < 1 ? '<p class="do" style="padding:8px 0">Giá HĐ đang nhỏ hơn 1 triệu đồng. Hãy kiểm tra đã gõ đủ số không.</p>' : ''}${d('Giá HĐ sau VAT', trieu(r.sauVat))}${d('Lãi vay phải trả', trieu(r.tienLai))}${d('Lãi thu từ tiền cọc', trieu(r.thuCoc))}${d('Tổng lợi nhuận', trieu(r.ln), am(r.ln))}${d('Thuế TNDN (' + soNhap(db.thue) + '%)', trieu(r.thue))}${d('LN / DT', phanTram(r.dt))}${d('LN / vốn', phanTram(r.lv))}${d('Còn phải thu', trieu(r.con))}</div>`;
   $('#conlich').textContent = r.lech > 0.5 ? 'Cọc và các đợt vượt giá HĐ sau VAT ' + trieu(r.lech) + ' triệu, hãy kiểm tra lại.' : r.hd && r.lech < -0.5 ? 'Còn ' + trieu(-r.lech) + ' triệu chưa lên lịch thu.' : r.hd ? 'Đã đủ giá trị hợp đồng sau VAT.' : '';
 }
 function hienLoi() {
@@ -1245,11 +1478,12 @@ function hienLoi() {
 function ve(len) {
   const A = tatCa();
   document.querySelectorAll('nav button').forEach((b) => b.dataset.v === man ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
-  document.querySelectorAll('header [data-can]').forEach((b) => { b.disabled = !A.length; });
-  const tin = !khoOk ? '<div class="tin"><span>Trình duyệt đang chặn lưu số liệu. Hãy tắt chế độ ẩn danh, nếu không số liệu sẽ mất khi đóng trang.</span></div>' : db.viDu && A.length ? '<div class="tin"><span><b>Đang xem số liệu ví dụ.</b> Tên công trình và số tiền đều tự đặt, không phải số thật.</span><button type="button" class="nut nho" data-a="xoahet">Xóa để nhập số thật</button></div>'
+  document.querySelectorAll('header [data-can]').forEach((b) => { b.disabled = man === 'thau' ? b.dataset.a === 'pdf' : !A.length; });
+  const nd = db.viDu || db.dungDonVi ? null : A.find(laDong);
+  const tin = !khoOk ? '<div class="tin"><span>Trình duyệt đang chặn lưu số liệu. Hãy tắt chế độ ẩn danh, nếu không số liệu sẽ mất khi đóng trang.</span></div>' : nd && man !== 'thau' ? `<div class="tin"><span><b>Số liệu nhập ở bản cũ có vẻ sai đơn vị.</b> Giá HĐ của "${h(nd.ten)}" đang hiểu là ${tien(nd.hd)}. Nếu đúng ra là ${tien(nd.hd / 1e6)} thì bấm Sửa đơn vị.</span><span class="hang" style="gap:8px"><button type="button" class="nut nho chinh" data-a="doidv">Sửa đơn vị</button><button type="button" class="nut nho" data-a="dungdv">Số đã đúng</button></span></div>` : db.viDu && A.length && man !== 'thau' ? '<div class="tin"><span><b>Đang xem số liệu ví dụ.</b> Tên công trình và số tiền đều tự đặt, không phải số thật.</span><button type="button" class="nut nho" data-a="xoahet">Xóa để nhập số thật</button></div>'
     : A.length && man === 'tong' && db.sua && (!db.saoLuu || (db.sua > db.saoLuu && Date.now() - Date.parse(db.saoLuu) > 7 * 864e5)) ? '<div class="tin"><span>Có số liệu mới chưa xuất ra Excel. Nên xuất để giữ bản sao phòng khi máy hỏng.</span><button type="button" class="nut nho" data-a="xuat">Xuất Excel</button></div>' : '';
-  $('main').innerHTML = tin + (!A.length && man !== 'nhap' ? khongCo() : { tong: vTong, chitiet: vChiTiet, congno: vCongNo, ruiro: vRuiRo, nhap: vNhap }[man](A));
-  if (man === 'ruiro' && A.length) veRuiRo(); if (man === 'nhap' && nhap) veKq(); if (len) scrollTo(0, 0);
+  $('main').innerHTML = tin + (!A.length && man !== 'nhap' && man !== 'thau' ? khongCo() : { tong: vTong, chitiet: vChiTiet, congno: vCongNo, ruiro: vRuiRo, nhap: vNhap, thau: vThau }[man](A));
+  if (man === 'ruiro' && A.length) veRuiRo(); if (man === 'nhap' && nhap) veKq(); if (man === 'thau') veThau(); if (len) scrollTo(0, 0);
 }
 const di = (m) => { man = m; ui.tro = null; try { history.replaceState(null, '', '#' + m); } catch (e) { /* bỏ qua */ } ve(true); };
 
@@ -1284,8 +1518,9 @@ async function moFile(f) {
   if (f.size > 20e6) return bao('File quá lớn (trên 20 MB).');
   let k; try { k = await docExcel(await f.arrayBuffer(), db); } catch (e) { console.error(e); return hop(`<h2>Không đọc được file</h2><p>${h(/Tên dự án|bắt buộc/.test(e.message) ? e.message : 'File bị hỏng, có mật khẩu, hoặc không phải file Excel .xlsx.')}</p><div class="hang"><button type="button" class="nut" data-h="dong">Đóng</button></div>`); }
   const n = k.db.duAn.length, co = db.duAn.length && !db.viDu, ds = (a) => `<div class="ds" tabindex="0">${a.slice(0, 200).map((x) => '<div>' + h(x) + '</div>').join('')}${a.length > 200 ? '<div>và ' + (a.length - 200) + ' dòng khác</div>' : ''}</div>`;
-  hop(`<h2>${h(f.name)}</h2><p>Đọc được <b>${n}</b> dự án đúng${k.tong > n ? ', <b class="do">' + (k.tong - n) + '</b> dự án bị lỗi nên không nhập được' : ''}.</p>${k.loi.length ? '<p class="do"><b>' + k.loi.length + ' lỗi cần sửa trong Excel</b> (dòng lỗi sẽ bị bỏ qua):</p>' + ds(k.loi.map(([t, r, m]) => t + (r ? ', dòng ' + r : '') + ': ' + m)) : ''}${k.luuY.length ? '<p><b>Lưu ý:</b></p>' + ds(k.luuY) : ''}${n ? ds(k.db.duAn.map((p) => p.ten + ' (' + p.loai + ')')) : ''}
+  hop(`<h2>${h(f.name)}</h2><p>Đọc được <b>${n}</b> dự án đúng${k.tong > n ? ', <b class="do">' + (k.tong - n) + '</b> dự án bị lỗi nên không nhập được' : ''}.</p>${k.loi.length ? '<p class="do"><b>' + k.loi.length + ' lỗi cần sửa trong Excel</b> (dòng lỗi sẽ bị bỏ qua):</p>' + ds(k.loi.map(([t, r, m]) => t + (r ? ', dòng ' + r : '') + ': ' + m)) : ''}${k.db.duAn.some(laDong) ? '<label class="hang" style="flex-wrap:nowrap;gap:12px;background:#fff6e0;border-radius:10px;padding:10px 14px"><input type="checkbox" id="xdv" checked style="width:22px;min-height:22px;flex:none"><span>Có dự án giá HĐ từ 1.000 tỷ trở lên, có vẻ file ghi nhầm đơn vị. Chia cho 1 triệu khi nhập</span></label>' : ''}${k.luuY.length ? '<p><b>Lưu ý:</b></p>' + ds(k.luuY) : ''}${n ? ds(k.db.duAn.map((p) => p.ten + ' (' + p.loai + ')')) : ''}
   ${n && co ? '<p>Máy này đang có ' + db.duAn.length + ' dự án. <b>Cập nhật thêm</b>: dự án trùng tên lấy theo file, dự án khác giữ nguyên. <b>Thay toàn bộ</b>: chỉ giữ số liệu trong file.</p>' : ''}<div class="hang" style="gap:10px">${NUT_HUY}${n ? (co ? '<button type="button" class="nut" data-h="thay">Thay toàn bộ</button><button type="button" class="nut chinh" data-h="gop">Cập nhật thêm</button>' : '<button type="button" class="nut chinh" data-h="thay">Nhập ' + n + ' dự án</button>') : ''}</div>`, (v) => {
+    if ($('#xdv')?.checked) k.db.duAn.filter(laDong).forEach(doiTrieu); 
     const m = v === 'gop' ? gop(db, k.db, k.thieuFile) : k.db; m.viDu = false; m.sua = new Date().toISOString(); m.saoLuu = v === 'gop' ? db.saoLuu : null;
     const cu = db; luu(m, true); hoan = cu; chon = null; nhap = null; luuNhap(); Object.assign(loc, { tt: '', nam: '', loai: '' }); dongHop(); di('tong'); bao('Đã nhập ' + n + ' dự án từ Excel.', true);
   });
@@ -1297,10 +1532,13 @@ function moForm(goc, moi) {
 
 /* ---- Sự kiện ---- */
 const HD = {
+  ...HD_THAU,
+  doidv() { luu(doiSo((m) => { m.duAn.filter(laDong).forEach(doiTrieu); }), true); if (nhap && laDong(nhap.p)) doiTrieu(nhap.p); luuNhap(); veGiu(); bao('Đã đổi lại đúng đơn vị.', true); },
+  dungdv() { luu({ ...db, dungDonVi: true }); veGiu(); },
   di(b) { if (b.dataset.id) chon = b.dataset.id; di(b.dataset.v); }, loctt(b) { loc.tt = b.dataset.v; ve(); }, bolocc() { Object.assign(loc, { tt: '', nam: '', loai: '' }); ve(); },
   chon(b) { chon = b.dataset.id; ui.tro = null; const c = $('.cuon').scrollTop; document.querySelectorAll('.tc').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#tronda').innerHTML = theTron(tatCa().find((r) => r.id === chon)); $('.cuon').scrollTop = c; if (innerWidth <= 820) $('#tronda').scrollIntoView({ block: 'start' }); },
   du() { ui.du = !ui.du; const y = scrollY; ve(); scrollTo(0, y); }, chiqh() { ui.chiQh = !ui.chiQh; const y = scrollY; ve(); scrollTo(0, y); },
-  mo() { $('#file').click(); }, xuat(b) { chay(b, xuatExcel); }, pdf(b) { chay(b, xuatPdf); },
+  mo() { $('#file').click(); }, xuat(b) { chay(b, man === 'thau' ? xuatThau : xuatExcel); }, pdf(b) { chay(b, xuatPdf); },
   mau(b) { chay(b, async () => { if (await luuFile(new Blob([await taoExcel(db, [], true)], { type: XL }), 'Mau-nhap-lieu-du-an.xlsx')) bao('Đã tải file mẫu.'); }); },
   them() { nhap && nhap.moi ? di('nhap') : moForm(duAnTrong(db), true); }, sua(b) { moForm(db.duAn.find((p) => p.id === b.dataset.id), false); },
   huy() { if (JSON.stringify(nhap.p) === nhap.goc) { nhap = null; luuNhap(); return ve(true); } hop(`<h2>Bỏ các thay đổi chưa lưu?</h2><div class="hang"><button type="button" class="nut" data-h="dong">Tiếp tục nhập</button><button type="button" class="nut xoa" data-h="bo">Bỏ thay đổi</button></div>`, () => { nhap = null; luuNhap(); dongHop(); ve(true); }); },
@@ -1314,8 +1552,8 @@ const HD = {
   xoatruong(b) { const v = b.dataset.v; luu(doiSo((m) => { m.truong = m.truong.filter((x) => x !== v); m.duAn.forEach((p) => { delete p.them[v]; }); }), true); veGiu(); bao('Đã xóa trường "' + v + '".', true); },
   tienve(b) {
     const p = db.duAn.find((x) => x.id === b.dataset.id), d = p.dot.find((x) => x.id === b.dataset.v), con = d.tien - (d.thu || 0);
-    hop(`<h2>Ghi nhận tiền về</h2><p>${h(p.ten)}<br>${h(d.ten)}, còn ${trieu(con)} triệu đồng</p><label class="o" for="tv"><span>Số tiền vừa thu <i>(triệu đồng)</i></span><input id="tv" inputmode="decimal" value="${soNhap(con)}"><span class="e" id="etv"></span></label><div class="hang">${NUT_HUY}<button type="button" class="nut chinh" data-h="luu">Lưu</button></div>`, () => {
-      const v = docSo($('#tv').value); if (!(v > 0)) { $('#etv').textContent = 'Nhập số tiền lớn hơn 0'; return; } if (v > con + 0.001) { $('#etv').textContent = 'Số tiền lớn hơn số còn lại của đợt này'; return; }
+    hop(`<h2>Ghi nhận tiền về</h2><p>${h(p.ten)}<br>${h(d.ten)}, còn ${trieu(con)} triệu đồng</p><label class="o" for="tv"><span>Số tiền vừa thu <i>(đồng)</i></span><input id="tv" data-so="d" inputmode="numeric" value="${soTien(con)}"><small class="doc">${docChu(con)}</small><span class="e" id="etv"></span></label><div class="hang">${NUT_HUY}<button type="button" class="nut chinh" data-h="luu">Lưu</button></div>`, () => {
+      const v = docTien($('#tv').value); if (!(v > 0)) { $('#etv').textContent = 'Nhập số tiền lớn hơn 0'; return; } if (v > con + 0.001) { $('#etv').textContent = 'Số tiền lớn hơn số còn lại của đợt này'; return; }
       luu(doiSo((m) => { const x = m.duAn.find((q) => q.id === p.id).dot.find((q) => q.id === d.id); x.thu = Math.round(((x.thu || 0) + v) * 1e6) / 1e6; }), true); dongHop(); veGiu(); bao('Đã ghi nhận ' + trieu(v) + ' triệu.', true);
     });
   },
@@ -1327,28 +1565,33 @@ const tro = (e) => { const c = e.target.closest?.('[data-tro]'), t = c ? c.datas
 document.addEventListener('pointerover', tro); document.addEventListener('click', tro);
 document.addEventListener('input', (e) => {
   const i = e.target, D = i.dataset;
+  if (D.th) return nhapThau(i);
   if (D.ui) { ui[D.ui] = i.value; if (D.ui === 'x') $('#bth').innerHTML = bThiet(locDs(tatCa())); else veRuiRo(); return; }
+  if (D.so === 'd') goTien(i);
   if (!nhap || !i.closest('form[data-f=duan]')) return;
-  const v = D.so === 'n' ? (/^\d+$/.test(i.value.trim()) ? +i.value : NaN) : D.so ? docSo(i.value, D.so === 'p') : i.value;
+  const v = D.so === 'n' ? (/^\d+$/.test(i.value.trim()) ? +i.value : NaN) : D.so === 'd' ? docTien(i.value) : D.so ? docSo(i.value, D.so === 'p') : i.value;
   if (D.k) nhap.p[D.k] = v; else if (D.them) nhap.p.them[D.them] = v; else if (D.d) { const w = i.closest('[data-i],[data-c]'), o = w.dataset.i !== undefined ? nhap.p.dot[+w.dataset.i] : nhap.p.ct[+w.dataset.c]; o[D.d] = D.d === 'han' ? v || null : v; }
   luuNhap(); veKq();
 });
 document.addEventListener('change', (e) => {
   const i = e.target, D = i.dataset;
   if (i.id === 'file') { const f = i.files[0]; i.value = ''; if (f) chay(null, () => moFile(f)); return; }
+  if (D.ths) { th.nc[D.ths] = +i.value; luuThau(); veThau(); return; }
+  if (D.th && D.kt === 'p') { const [o, k] = layO(D.th); i.value = soNhap(o[k]); i.removeAttribute('aria-invalid'); return; }
   if (D.loc) { loc[D.loc] = i.value; ve(); $('#' + i.id)?.focus(); return; } if ('cda' in D) { chon = i.value; ui.tro = null; ve(); $('#cda').focus(); return; }
-  if ((D.so === 't' || D.so === 'p') && !i.readOnly) { const v = docSo(i.value, D.so === 'p'); if (v !== null && !Number.isNaN(v)) i.value = soNhap(v); }
+  if ((D.so === 't' || D.so === 'd' || D.so === 'p') && !i.readOnly) { const v = docSo(i.value, D.so === 'p'); if (v !== null && !Number.isNaN(v)) i.value = D.so === 'd' ? soVN(Math.round(v)) : soNhap(v); }
 });
 document.addEventListener('submit', (e) => {
   e.preventDefault(); const f = e.target.dataset.f;
   if (f === 'duan') {
     const p = nhap.p; for (const k of ['ten', 'khach', 'ghiChu']) p[k] = sach(p[k]);
     /* bản nháp đọc lại từ bộ nhớ có thể mất NaN, nên kiểm lại chữ trong ô */
-    document.querySelectorAll('form[data-f=duan] [data-k][data-so]').forEach((i) => { if (!i.readOnly) p[i.dataset.k] = i.dataset.so === 'n' ? (/^\d+$/.test(i.value.trim()) ? +i.value : NaN) : docSo(i.value, i.dataset.so === 'p'); });
-    document.querySelectorAll('.dongs [data-so]').forEach((i) => { const w = i.closest('[data-i],[data-c]'), o = w.dataset.i !== undefined ? p.dot[+w.dataset.i] : p.ct[+w.dataset.c]; o[i.dataset.d] = docSo(i.value); });
+    document.querySelectorAll('form[data-f=duan] [data-k][data-so]').forEach((i) => { if (!i.readOnly) p[i.dataset.k] = i.dataset.so === 'n' ? (/^\d+$/.test(i.value.trim()) ? +i.value : NaN) : i.dataset.so === 'd' ? docTien(i.value) : docSo(i.value, i.dataset.so === 'p'); });
+    document.querySelectorAll('.dongs [data-so]').forEach((i) => { const w = i.closest('[data-i],[data-c]'), o = w.dataset.i !== undefined ? p.dot[+w.dataset.i] : p.ct[+w.dataset.c]; o[i.dataset.d] = docTien(i.value); });
     nhapLoi = kiemTra(p, db, new Set(db.duAn.filter((x) => x.id !== p.id).map((x) => khoaTen(x.ten)))); hienLoi(); if (Object.keys(nhapLoi).length) return;
     p.dot.forEach((d) => { d.ten = sach(d.ten) || 'Đợt'; d.thu = d.thu || 0; d.pt = sach(d.pt); }); if (p.vat === null) p.vat = 0;
     luu(doiSo((m) => { const i = m.duAn.findIndex((x) => x.id === p.id); if (i < 0) m.duAn.push(p); else m.duAn[i] = p; })); chon = p.id; nhap = null; luuNhap(); Object.assign(loc, { tt: '', nam: '', loai: '' }); di('tong'); bao('Đã lưu "' + p.ten + '".');
+  } else if (f === 'thmuc' || f === 'thphi') { guiThau(e.target);
   } else if (f === 'loai' || f === 'truong') {
     const i = $('#f' + f), v = sach(i.value), k = f === 'loai' ? 'phanLoai' : 'truong'; if (!v) return i.focus();
     if (db[k].some((x) => khoa(x) === khoa(v)) || (f === 'truong' && (BI_DANH[khoa(v)] || COT_BO.has(khoa(v))))) return bao('"' + v + '" đã có rồi.');
@@ -1363,7 +1606,7 @@ addEventListener('drop', (e) => { const f = e.dataTransfer?.files?.[0]; if (f) {
 addEventListener('storage', (e) => { if (e.key === KHO) { const n = nhap; docKho(); nhap = n; if (!nhap) ve(); } });
 addEventListener('hashchange', () => { const m = location.hash.slice(1); if (MAN.some((x) => x[0] === m) && m !== man) { man = m; ve(true); } });
 
-docKho(); if (nhap && !nhap.p?.dot) nhap = null;
+docKho(); docThau(); if (nhap && !nhap.p?.dot) nhap = null;
 { const m = location.hash.slice(1); if (MAN.some((x) => x[0] === m)) man = m; }
 $('nav').innerHTML = MAN.map(([v, t]) => `<button type="button" data-a="di" data-v="${v}">${t}</button>`).join('');
 $('header img').src = TAI.logo; ve();
